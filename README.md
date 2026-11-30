@@ -1,5 +1,11 @@
 # Hi, I'm Mattia 👋
 
+<a href="https://github.com/akii575">
+  <img src="https://readme-typing-svg.demolab.com?font=Fira+Code&weight=600&size=22&pause=1000&color=58A6FF&vCenter=true&width=480&lines=CS+Student+%40+UniSa+%F0%9F%8E%93;Learning+Zig+%E2%9A%A1;Exploring+AI+%26+Machine+Learning+%F0%9F%A4%96;Open+to+collaborations+%F0%9F%A4%9D" alt="Typing SVG" />
+</a>
+
+![Profile views](https://komarev.com/ghpvc/?username=akii575&color=58A6FF&style=flat&label=Profile+views)
+
 Computer Science student at the **University of Salerno**. I build personal projects alongside my studies and I'm always up for a new challenge.
 
 - 🌱 Improving my **Git** workflow
