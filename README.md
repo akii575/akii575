@@ -14,15 +14,16 @@ Computer Science student at the **University of Salerno**. I build personal proj
 - ⚽ Soccer player and teamwork enthusiast, on the pitch and in code
 
 ### 🛠️ Tech
-![Java](https://img.shields.io/badge/-Java-ED8B00?style=flat&logo=openjdk&logoColor=white)
-![C](https://img.shields.io/badge/-C-A8B9CC?style=flat&logo=c&logoColor=white)
-![HTML5](https://img.shields.io/badge/-HTML5-E34F26?style=flat&logo=html5&logoColor=white)
-![CSS3](https://img.shields.io/badge/-CSS3-1572B6?style=flat&logo=css3&logoColor=white)
-![Git](https://img.shields.io/badge/-Git-F05032?style=flat&logo=git&logoColor=white)
+<img src="https://skillicons.dev/icons?i=java,c,html,css,git,zig&theme=dark" alt="Java, C, HTML, CSS, Git, Zig" />
 
 <p align="center">
   <img src="https://streak-stats.demolab.com?user=akii575&theme=dark&hide_border=true" height="150" />
 </p>
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="profile-3d-contrib/profile-night-rainbow.svg" />
+  <img alt="3D contributions" src="profile-3d-contrib/profile-green-animate.svg" />
+</picture>
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/akii575/akii575/output/github-snake-dark.svg?v=2" />
