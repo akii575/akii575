@@ -11,7 +11,6 @@ Computer Science student at the **University of Salerno**. I build personal proj
 - 🌱 Improving my **Git** workflow
 - ⚡ Next up: **Zig** and **AI / Machine Learning**
 - 🤝 Open to collaborations, so feel free to reach out!
-- ⚽ Soccer player and teamwork enthusiast, on the pitch and in code
 
 ### 🛠️ Tech
 <img src="https://skillicons.dev/icons?i=java,c,html,css,git,zig&theme=dark" alt="Java, C, HTML, CSS, Git, Zig" />
