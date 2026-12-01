@@ -26,10 +26,6 @@ Computer Science student at the **University of Salerno**. I build personal proj
   <img src="https://skillicons.dev/icons?i=c,java,python,js,zig,git,github,vscode&perline=8" alt="Tech stack" />
 </p>
 
-### 🚀 Projects
-
-- [**peppe_progetto**](https://github.com/akii575/peppe_progetto) (JavaScript)
-
 ### 📊 GitHub activity
 
 <p align="center">
