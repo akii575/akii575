@@ -7,8 +7,8 @@
 
 <p align="center">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="https://skillicons.dev/icons?i=c,java,python,js,zig,git,linux,vscode&theme=dark" />
-    <img alt="C, Java, Python, JavaScript, Zig, Git, Linux, VS Code" src="https://skillicons.dev/icons?i=c,java,python,js,zig,git,linux,vscode&theme=light" height="40" />
+    <source media="(prefers-color-scheme: dark)" srcset="https://skillicons.dev/icons?i=c%2Cjava%2Cgit&theme=dark" />
+    <img alt="C, Java, Git" src="https://skillicons.dev/icons?i=c%2Cjava%2Cgit&theme=light" height="40" />
   </picture>
 </p>
 
