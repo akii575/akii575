@@ -12,9 +12,6 @@ Computer Science student at the **University of Salerno**. I build personal proj
 - ⚡ Next up: **Zig** and **AI / Machine Learning**
 - 🤝 Open to collaborations, so feel free to reach out!
 
-### 🛠️ Tech
-<img src="https://skillicons.dev/icons?i=java,c,html,css,git,zig&theme=dark" alt="Java, C, HTML, CSS, Git, Zig" />
-
 <p align="center">
   <img src="https://streak-stats.demolab.com?user=akii575&theme=dark&hide_border=true" height="150" />
 </p>
