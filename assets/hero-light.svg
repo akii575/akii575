@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="880" height="320" viewBox="0 0 880 320" role="img" aria-label="Mattia — Computer Science student at the University of Salerno">
+<style>
+    .mono{font-family:ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace} .sans{font-family:-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif}
+    .fg{fill:#1f2328} .muted{fill:#59636e} .accent{fill:#0969da} .green{fill:#1a7f37}
+    @keyframes rise{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+    .in{opacity:0;animation:rise .8s cubic-bezier(.2,.7,.2,1) forwards}
+    @keyframes cycle{0%{opacity:0;transform:translateY(6px)}4%,30%{opacity:1;transform:none}
+      34%,100%{opacity:0;transform:translateY(-6px)}}
+    .ph{opacity:0;animation:cycle 9s ease-in-out infinite}
+    @keyframes sweep{from{transform:translateX(-260px)}to{transform:translateX(900px)}}
+    .sweep{animation:sweep 7s ease-in-out infinite}
+    @keyframes ping{0%{transform:scale(1);opacity:.55}80%,100%{transform:scale(2.6);opacity:0}}
+    .ping{transform-box:fill-box;transform-origin:center;animation:ping 2s ease-out infinite}
+    @keyframes show{to{opacity:1}}
+    .out{opacity:0;animation:show .35s ease forwards}
+    @keyframes blink{50%{opacity:0}}
+    .cursor{animation:blink 1s step-end infinite}
+    </style>
+<defs><clipPath id="card"><rect x="1" y="1" width="878" height="318" rx="14"/></clipPath><clipPath id="term"><rect x="470" y="48" width="362" height="224" rx="10"/></clipPath><linearGradient id="g" x1="0" x2="1"><stop offset="0" stop-color="#0969da" stop-opacity="0"/><stop offset=".5" stop-color="#0969da"/><stop offset="1" stop-color="#0969da" stop-opacity="0"/></linearGradient></defs>
+<rect x="1" y="1" width="878" height="318" rx="14" fill="#f6f8fa" stroke="#d0d7de"/>
+<g clip-path="url(#card)"><rect class="sweep" x="0" y="0" width="240" height="2" fill="url(#g)"/></g>
+<text class="mono accent in" x="48" y="66" font-size="13" letter-spacing="3" style="animation-delay:.1s">HI, I'M</text>
+<text class="sans fg in" x="46" y="124" font-size="60" font-weight="700" letter-spacing="-1.5" style="animation-delay:.25s">Mattia</text>
+<text class="sans fg in" x="48" y="162" font-size="18" style="animation-delay:.4s">Computer Science student</text>
+<text class="sans muted in" x="48" y="186" font-size="16" style="animation-delay:.5s">University of Salerno</text>
+<text class="mono accent in" x="48" y="224" font-size="14" style="animation-delay:.6s">→</text>
+<text class="mono fg ph" x="70" y="224" font-size="14" style="animation-delay:0.8s">learning Zig</text>
+<text class="mono fg ph" x="70" y="224" font-size="14" style="animation-delay:3.8s">exploring AI &amp; machine learning</text>
+<text class="mono fg ph" x="70" y="224" font-size="14" style="animation-delay:6.8s">building side projects</text>
+<g class="in" style="animation-delay:.7s"><rect x="48" y="242" width="206" height="26" rx="13" fill="none" stroke="#d0d7de"/><circle class="ping" cx="64" cy="255" r="4" fill="#1a7f37"/><circle cx="64" cy="255" r="4" fill="#1a7f37"/><text class="mono muted" x="76" y="259.5" font-size="12">open to collaborations</text></g>
+<g class="in" style="animation-delay:.3s">
+<rect x="470" y="48" width="362" height="224" rx="10" fill="#ffffff" stroke="#d0d7de"/>
+<g clip-path="url(#term)"><rect x="470" y="48" width="362" height="30" fill="#eaeef2"/></g>
+<circle cx="490" cy="63" r="5" fill="#ff5f57"/>
+<circle cx="506" cy="63" r="5" fill="#febc2e"/>
+<circle cx="522" cy="63" r="5" fill="#28c840"/>
+<text class="mono muted" x="651" y="67" font-size="12" text-anchor="middle">~/mattia</text>
+<g clip-path="url(#term)">
+<g class="out" style="animation-delay:0.35s"><text class="mono accent" x="490" y="106" font-size="14">$</text><text class="mono fg" x="506" y="106" font-size="14">whoami</text></g>
+<rect x="505" y="91" width="57" height="20" fill="#ffffff" style="animation:type6 0.36s steps(6) 0.6s forwards"/>
+<style>@keyframes type6{to{transform:translateX(57px)}}</style>
+<text class="mono muted out" x="490" y="130" font-size="14" style="animation-delay:1.5s">mattia · cs student @ unisa</text>
+<g class="out" style="animation-delay:1.85s"><text class="mono accent" x="490" y="154" font-size="14">$</text><text class="mono fg" x="506" y="154" font-size="14">cat now.txt</text></g>
+<rect x="505" y="139" width="99" height="20" fill="#ffffff" style="animation:type11 0.66s steps(11) 2.1s forwards"/>
+<style>@keyframes type11{to{transform:translateX(99px)}}</style>
+<text class="mono muted out" x="490" y="178" font-size="14" style="animation-delay:3.1s">learning zig, exploring ai/ml</text>
+<g class="out" style="animation-delay:3.45s"><text class="mono accent" x="490" y="202" font-size="14">$</text><text class="mono fg" x="506" y="202" font-size="14">git status</text></g>
+<rect x="505" y="187" width="90" height="20" fill="#ffffff" style="animation:type10 0.60s steps(10) 3.7s forwards"/>
+<style>@keyframes type10{to{transform:translateX(90px)}}</style>
+<text class="mono green out" x="490" y="226" font-size="14" style="animation-delay:4.6s">open to collaborations</text>
+<g class="out" style="animation-delay:5.1s"><text class="mono accent" x="490" y="250" font-size="14">$</text><rect class="cursor" x="506" y="238" width="8" height="15" fill="#1f2328"/></g>
+</g></g></svg>

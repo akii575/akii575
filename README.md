@@ -1,41 +1,47 @@
-<h1 align="center">Hi, I'm Mattia 👋</h1>
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/akii575/akii575/main/assets/hero-dark.svg" />
+  <img alt="Mattia — Computer Science student at the University of Salerno" src="https://raw.githubusercontent.com/akii575/akii575/main/assets/hero-light.svg" width="100%" />
+</picture>
 
-<p align="center">
-  <a href="https://github.com/akii575">
-    <img src="https://readme-typing-svg.demolab.com?font=Fira+Code&weight=600&size=22&pause=1000&color=58A6FF&center=true&vCenter=true&width=480&lines=CS+Student+%40+UniSa+%F0%9F%8E%93;Learning+Zig+%E2%9A%A1;Exploring+AI+%26+Machine+Learning+%F0%9F%A4%96;Open+to+collaborations+%F0%9F%A4%9D" alt="Typing SVG" />
-  </a>
-</p>
-
-<p align="center">
-  <img src="https://komarev.com/ghpvc/?username=akii575&color=58A6FF&style=for-the-badge&label=Profile+views" alt="Profile views" />
-</p>
-
----
-
-### 🧑‍💻 About me
-
-Computer Science student at the **University of Salerno**. I build personal projects alongside my studies and I'm always up for a new challenge.
-
-- ⚡ Learning **Zig** and diving into **AI / Machine Learning**
-- 🌱 Leveling up my **Git** workflow (branching, PRs, clean commit history)
-- 🤝 Open to collaborations, so feel free to reach out!
-
-### 🛠️ Tech stack
-
-<p>
-  <img src="https://skillicons.dev/icons?i=c,java,python,js,zig,git,github,vscode&perline=8" alt="Tech stack" />
-</p>
-
-### 📊 GitHub activity
+<br />
 
 <p align="center">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/akii575/akii575/main/profile-3d-contrib/profile-night-green.svg" />
-    <img alt="3D contribution graph" src="https://raw.githubusercontent.com/akii575/akii575/main/profile-3d-contrib/profile-green.svg" />
+    <source media="(prefers-color-scheme: dark)" srcset="https://skillicons.dev/icons?i=c,java,python,js,zig,git,linux,vscode&theme=dark" />
+    <img alt="C, Java, Python, JavaScript, Zig, Git, Linux, VS Code" src="https://skillicons.dev/icons?i=c,java,python,js,zig,git,linux,vscode&theme=light" height="40" />
   </picture>
 </p>
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/akii575/akii575/output/github-snake-dark.svg?v=2" />
-  <img alt="Contribution snake" src="https://raw.githubusercontent.com/akii575/akii575/output/github-snake.svg?v=2" />
-</picture>
+<br />
+
+<details>
+<summary><code>about</code></summary>
+<br />
+
+I'm a Computer Science student at the **University of Salerno** who learns best by building.
+Most of what I know comes from side projects: small tools, experiments, and whatever I happen to be curious about that week.
+
+</details>
+
+<details>
+<summary><code>now</code></summary>
+<br />
+
+- **Zig**: low-level programming without hidden control flow
+- **AI / Machine Learning**: getting into it from the fundamentals up
+- **Git**: branches, pull requests, a clean history
+
+</details>
+
+<details>
+<summary><code>let's build something</code></summary>
+<br />
+
+Got an idea, a project, or a study group in mind? I'm always happy to join.
+Open an issue on any of my repos and I'll get back to you.
+
+</details>
+
+<br />
+
+<p align="center"><sub>made with plain SVG and a lot of curiosity</sub></p>
