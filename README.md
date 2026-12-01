@@ -30,8 +30,8 @@ Computer Science student at the **University of Salerno**. I build personal proj
 
 <p align="center">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="./profile-3d-contrib/profile-night-green.svg" />
-    <img alt="3D contribution graph" src="./profile-3d-contrib/profile-green.svg" />
+    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/akii575/akii575/main/profile-3d-contrib/profile-night-green.svg" />
+    <img alt="3D contribution graph" src="https://raw.githubusercontent.com/akii575/akii575/main/profile-3d-contrib/profile-green.svg" />
   </picture>
 </p>
 
