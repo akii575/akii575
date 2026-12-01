@@ -30,8 +30,8 @@ Computer Science student at the **University of Salerno**. I build personal proj
 
 <p align="center">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="https://streak-stats.demolab.com?user=akii575&theme=dark&hide_border=true" />
-    <img alt="GitHub streak" src="https://streak-stats.demolab.com?user=akii575&theme=default&hide_border=true" height="150" />
+    <source media="(prefers-color-scheme: dark)" srcset="./profile-3d-contrib/profile-night-green.svg" />
+    <img alt="3D contribution graph" src="./profile-3d-contrib/profile-green.svg" />
   </picture>
 </p>
 
