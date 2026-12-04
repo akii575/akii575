@@ -5,11 +5,6 @@
   </picture>
 </a>
 
-<p align="center">
-  <a href="https://www.linkedin.com/in/mattia-apicella-7b01a7332"><img alt="LinkedIn: Mattia Apicella" src="https://img.shields.io/badge/LinkedIn-Mattia%20Apicella-0A66C2?logo=linkedin&logoColor=white" /></a>
-  <a href="mailto:mattia.apicella9@gmail.com"><img alt="Email: mattia.apicella9@gmail.com" src="https://img.shields.io/badge/Email-mattia.apicella9%40gmail.com-555?logo=gmail&logoColor=white" /></a>
-</p>
-
 ### Projects
 
 <p>
@@ -21,4 +16,11 @@
   <a href="https://pizzeria-management-demo.vercel.app"><b>▶ Try the pizzeria app live demo</b></a> ·
   <a href="https://github.com/akii575/PizzeriaManagementSoftware">Source</a> ·
   <a href="https://github.com/akii575/WholesaleCatalogApp">Catalog app</a>
+</p>
+
+### Let's talk
+
+<p>
+<a href="https://www.linkedin.com/in/mattia-apicella-7b01a7332"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/akii575/akii575/main/assets/contact-linkedin-dark.svg" /><img alt="LinkedIn: Mattia Apicella. Custom web apps for small businesses." src="https://raw.githubusercontent.com/akii575/akii575/main/assets/contact-linkedin-light.svg" width="49%" /></picture></a>
+<a href="mailto:mattia.apicella9@gmail.com"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/akii575/akii575/main/assets/contact-email-dark.svg" /><img alt="Email: mattia.apicella9@gmail.com" src="https://raw.githubusercontent.com/akii575/akii575/main/assets/contact-email-light.svg" width="49%" /></picture></a>
 </p>
