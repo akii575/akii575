@@ -6,7 +6,7 @@
 </a>
 
 <p align="center">
-  <a href="https://www.linkedin.com/in/mattia-apicella"><img alt="LinkedIn: Mattia Apicella" src="https://img.shields.io/badge/LinkedIn-Mattia%20Apicella-0A66C2?logo=linkedin&logoColor=white" /></a>
+  <a href="https://www.linkedin.com/in/mattia-apicella-7b01a7332"><img alt="LinkedIn: Mattia Apicella" src="https://img.shields.io/badge/LinkedIn-Mattia%20Apicella-0A66C2?logo=linkedin&logoColor=white" /></a>
   <a href="mailto:mattia.apicella9@gmail.com"><img alt="Email: mattia.apicella9@gmail.com" src="https://img.shields.io/badge/Email-mattia.apicella9%40gmail.com-555?logo=gmail&logoColor=white" /></a>
 </p>
 
