@@ -1,18 +1,26 @@
 <picture>
-  <source media="(max-width: 600px)" srcset="https://raw.githubusercontent.com/akii575/akii575/main/assets/board-phone.svg" />
-  <img alt="Served: an order app for a pizzeria, a catalog for a wholesaler, an agent monitor. Cooking: an online shop for a clothing store, a personal app. Next up: finish my degree, bring AI to small businesses, learn Zig." src="https://raw.githubusercontent.com/akii575/akii575/main/assets/board.svg" width="100%" />
+  <source media="(max-width: 600px)" srcset="https://raw.githubusercontent.com/akii575/akii575/main/assets/orbit-phone.svg" />
+  <img alt="From idea to app. My projects in orbit: pizzeria app, catalog, online shop, agent monitor, personal app." src="https://raw.githubusercontent.com/akii575/akii575/main/assets/orbit.svg" width="100%" />
 </picture>
 
-I use my own pizzeria app at work every day, so I'm the first to notice when something is slow or annoying.
+### Built
 
-### What I can do for you
+- **Pizzeria app:** tables, takeaway, deliveries, stock and automatic kitchen printing. I use it at work every day.
+- **Catalog:** products, shared cart, orders and transport documents for a wholesaler.
+- **Agent monitor:** shows what my coding agents are doing, from phone or PC.
 
-- Turn paper orders, stock lists and spreadsheets into one web app
-- Make it work on phone, tablet and PC, even on a weak connection
-- Print tickets and documents automatically
-- Give each person on the staff their own login and permissions
+### Building now
 
-I work with JavaScript, Node.js, Next.js, Firebase, Supabase and Shopify, and I use AI coding agents every day. At university I also write Java and C.
+- **Online shop:** for a clothing store, from browsing on the phone to checkout.
+- **Personal app:** study, projects and plans in one place.
+
+### Where I'm heading
+
+Finish my computer science degree, bring useful AI to small businesses, and learn Zig to understand what runs under the web.
+
+### Tools
+
+JavaScript, Node.js, Next.js, Firebase, Supabase, Shopify, Java, C, and AI coding agents every day.
 
 ### Available now
 
