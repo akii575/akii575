@@ -107,7 +107,7 @@ def space(d, lx, ly, seed=7, count=70, quiet=None):
     """Fondo, luce del nucleo e tre strati di stelle a velocita' diverse (parallasse)."""
     t = d.th
     d.add(f'<rect width="{d.w}" height="{d.h}" fill="{t["bg"]}"/>')
-    glow = d.radial([(0, SOLE, t["halo"] * .6), (.45, SOLE, t["halo"] * .16), (1, SOLE, 0)])
+    glow = d.radial([(0, SOLE, t["halo"] * .4), (.45, SOLE, t["halo"] * .1), (1, SOLE, 0)])
     R = max(d.w, d.h) * .62
     d.add(f'<circle cx="{n(lx)}" cy="{n(ly)}" r="{n(R)}" fill="{glow}"/>')
     if quiet:  # niente stelle dietro al testo
@@ -115,9 +115,9 @@ def space(d, lx, ly, seed=7, count=70, quiet=None):
         sky = d.clip(f'<path clip-rule="evenodd" d="M0 0H{d.w}V{d.h}H0ZM{x} {y}h{w}v{h}h{-w}Z"/>')
         d.add(f'<g clip-path="{sky}">')
     rnd = random.Random(seed)
-    for k, (dur, r, op) in enumerate([(420, .7, .45), (280, 1, .6), (180, 1.5, .8)]):
+    for k, (dur, r, op) in enumerate([(420, .8, .4), (280, 1.2, .6)]):
         dots = ""
-        for _ in range(count // (k + 1)):
+        for _ in range(count // (3 * (k + 1))):
             x, y = rnd.uniform(0, d.w), rnd.uniform(0, d.h)
             for dx in (0, d.w):
                 dots += f"M{n(x+dx)} {n(y)}h0"
@@ -340,8 +340,8 @@ def sun(d, cx, cy, R):
 
 def hero(theme, phone=False, site=False):
     W, H = (360, 480) if phone else (880, 510)
-    d = Doc(W, H, theme, "Mattia Apicella. Costruisco prodotti web coordinando agenti AI.",
-            "Il nome attraversa un sole. Attorno orbitano quattro pianeti, i progetti, e tre satelliti, gli agenti AI. Disponibile per collaborazioni e lavori.")
+    d = Doc(W, H, theme, "Mattia Apicella. I build web products with AI agents.",
+            "The name crosses a sun, orbited by four planets, the projects, and two satellites, the AI agents. Available for work.")
     t = d.th
     cx, cy, R, tilt = (180, 178, 104, -14) if phone else (440, 196, 142, -9)
     space(d, cx, cy, count=40 if phone else 80, quiet=(16, 346, 344, 116) if phone else (30, 412, 640, 84))
@@ -361,18 +361,16 @@ def hero(theme, phone=False, site=False):
     back, front = [], []
     for i, (a, b) in enumerate(orbs):
         last = i == 3
-        back.append(orbit_line(d, cx, cy, a, b, tilt, "back", ticks=last))
-        front.append(orbit_line(d, cx, cy, a, b, tilt, "front", ticks=last))
+        back.append(orbit_line(d, cx, cy, a, b, tilt, "back", op=t["lo"] * .75))
+        front.append(orbit_line(d, cx, cy, a, b, tilt, "front", op=t["lo"] * .75))
     for i in (0, 1, 2, 3):
         a, b = orbs[i]
         bk, fr = orbiter(d, cx, cy, a, b, tilt, periods[i], starts[i], makers[i](d, rad[i]), k=.26)
         back.append(bk); front.append(fr)
     # agenti: orbite piu' strette, veloci e molto inclinate
     k = .62 if phone else 1
-    for a, b, tl, T, s0 in [(208, 40, 38, 26, 172), (226, 46, -52, 34, 325), (196, 60, 74, 30, 346)] if phone else [(208, 40, 38, 26, 200), (226, 46, -52, 34, 12), (196, 60, 74, 30, 352)]:
+    for a, b, tl, T, s0 in [(208, 40, 38, 26, 172), (226, 46, -52, 34, 325)] if phone else [(208, 40, 38, 26, 200), (226, 46, -52, 34, 12)]:
         a, b = a * k, b * k
-        back.append(orbit_line(d, cx, cy, a, b, tl, "back", op=t["lo"] * .55))
-        front.append(orbit_line(d, cx, cy, a, b, tl, "front", op=t["lo"] * .55))
         bk, fr = orbiter(d, cx, cy, a, b, tl, T, s0, satellite(d, 7.5 if phone else 10), k=.25)
         back.append(bk); front.append(fr)
     d.add(*back, sun(d, cx, cy, R))
@@ -385,29 +383,29 @@ def hero(theme, phone=False, site=False):
         d.h = 340 if phone else 410
         return d.save(f'hero-{"phone-" if phone else ""}{theme}.svg')
     if phone:
-        for i, l in enumerate(["Costruisco prodotti web", "coordinando agenti AI."]):
+        for i, l in enumerate(["I build web products", "with AI agents."]):
             d.add(f'<text x="24" y="{372+i*27}" font-size="21.5" font-weight="650" fill="{t["fg"]}">{l}</text>')
-        d.add(f'<circle cx="30" cy="444.5" r="5" fill="{BRACE}"/><text x="44" y="450" font-size="15.5" fill="{t["fg"]}" fill-opacity="{t["soft"]}">Disponibile per nuovi lavori</text>')
+        d.add(f'<circle cx="30" cy="444.5" r="5" fill="{BRACE}"/><text x="44" y="450" font-size="15.5" fill="{t["fg"]}" fill-opacity="{t["soft"]}">Available for work</text>')
     else:
-        d.add(f'<text x="40" y="446" font-size="27" font-weight="650" fill="{t["fg"]}">Costruisco prodotti web coordinando agenti AI.</text>'
-              f'<circle cx="46" cy="474.5" r="5.5" fill="{BRACE}"/><text x="62" y="480" font-size="17.5" fill="{t["fg"]}" fill-opacity="{t["soft"]}">Disponibile per collaborazioni e lavori</text>')
+        d.add(f'<text x="40" y="446" font-size="27" font-weight="650" fill="{t["fg"]}">I build web products with AI agents.</text>'
+              f'<circle cx="46" cy="474.5" r="5.5" fill="{BRACE}"/><text x="62" y="480" font-size="17.5" fill="{t["fg"]}" fill-opacity="{t["soft"]}">Available for work</text>')
     d.save(f'hero-{"phone-" if phone else ""}{theme}.svg')
 
 
 # ---------- schede ----------
 CARDS = {
     "orbit": dict(name="Orbit", make=p_orbit, done=False,
-                  problem=["Vita, progetti e agenti stanno", "in app diverse. Orbit li riunisce", "in un unico spazio 3D personale."],
-                  tech=["Next.js, Supabase, Vercel,", "widget Scriptable per iPhone"]),
-    "monitor": dict(name="Agent Monitor", make=p_monitor, done=True, size=(70, 54),
-                    problem=["Più agenti al lavoro insieme:", "chi procede, chi aspetta? Qui lo", "stato si legge a colpo d\u2019occhio."],
-                    tech=["Stile terminale, su web,", "iPhone e Windows"]),
-    "negozio": dict(name="Negozio bambini", make=p_shop, done=False, size=(66, 45),
-                    problem=["Abbigliamento per bambini online,", "per un cliente: dalla scelta sul", "telefono al pagamento."],
-                    tech=["Shopify"]),
-    "pizzeria": dict(name="Gestionale Pizzeria", make=p_pizza, done=True, size=(58, 41),
-                     problem=["Ordini, consegne e magazzino", "in un solo posto, con la stampa", "automatica in cucina."],
-                     tech=[]),
+                  problem=["Life, projects and agents", "in one personal 3D space."],
+                  tech="Next.js, Supabase, Vercel"),
+    "monitor": dict(name="Agent Monitor", make=p_monitor, done=True,
+                    problem=["See what every coding", "agent is doing, at a glance."],
+                    tech="Web, iPhone, Windows"),
+    "store": dict(name="Kids Store", make=p_shop, done=False,
+                  problem=["Children\u2019s clothing online,", "built for a client."],
+                  tech="Shopify"),
+    "pizzeria": dict(name="Pizzeria App", make=p_pizza, done=True,
+                     problem=["Orders, deliveries and stock,", "with automatic kitchen printing."],
+                     tech=""),
 }
 
 
@@ -420,75 +418,61 @@ def status(d, x, y, done):
         o += f'<circle r="{r}" fill="none" stroke="{SOLE if d.theme=="dark" else NOTTE}" stroke-width="3"/><circle r="3" fill="{SOLE}"/>'
     else:
         o += (f'<g class="a spin" style="--t:8s"><circle r="{r}" fill="none" stroke="{BRACE}" stroke-width="3" stroke-linecap="round" stroke-dasharray="{n(L*.6)} {n(L)}"/></g>')
-    return o + f'<text x="{r+11}" y="6" font-size="17" font-weight="650" fill="{t["fg"]}">{"Concluso" if done else "In corso"}</text></g>'
+    return o + f'<text x="{r+11}" y="6" font-size="17" font-weight="650" fill="{t["fg"]}">{"Done" if done else "In progress"}</text></g>'
 
 
 def card(key, theme, phone=False):
     c = CARDS[key]
-    W, H = (360, 500) if phone else (880, 340)
-    d = Doc(W, H, theme, f'{c["name"]}, {"concluso" if c["done"] else "in corso"}',
-            " ".join(c["problem"]) + (" " + " ".join(c["tech"]) + "." if c["tech"] else ""))
+    W, H = (360, 396) if phone else (880, 260)
+    d = Doc(W, H, theme, f'{c["name"]}, {"done" if c["done"] else "in progress"}', " ".join(c["problem"]) + (f' {c["tech"]}.' if c["tech"] else ""))
     t = d.th
-    cx, cy, R = (212, 128, 92) if phone else (650, 168, 124)
-    space(d, -40 if not phone else 20, -60, seed=21, count=36 if phone else 70, quiet=(16, 236, 330, 250) if phone else (30, 24, 380, 300))
-    back, front = [], []
-    spec = [(1.62, .4, -16, 30, 25), (2.05, .46, -16, 46, 160)]
-    for i, (a, b, tl, T, s0) in enumerate(spec):
-        a, b = a * R, b * R
-        back.append(orbit_line(d, cx, cy, a, b, tl, "back", ticks=i == 1))
-        front.append(orbit_line(d, cx, cy, a, b, tl, "front", ticks=i == 1))
-        bk, fr = orbiter(d, cx, cy, a, b, tl, T, s0, satellite(d, 11 if phone else 14), k=.3)
-        back.append(bk); front.append(fr)
-    d.add(*back, f'<g transform="translate({cx} {cy})">{c["make"](d, R, True)}</g>', *front)
-    x = 24 if phone else 40
-    y = 306 if phone else 104
-    size, fs, lh = (62, 17.5, 25) if phone else (84, 20, 29)
-    size = c.get("size", (84, 62))[phone]
+    cx, cy, R = (196, 116, 74) if phone else (690, 130, 88)
+    d.add(f'<rect width="{W}" height="{H}" fill="{t["bg"]}"/>')
+    a, b, tl = 1.75 * R, .44 * R, -16
+    bk, fr = orbiter(d, cx, cy, a, b, tl, 30, 150, satellite(d, 9 if phone else 11), k=.3)
+    d.add(orbit_line(d, cx, cy, a, b, tl, "back"), bk, f'<g transform="translate({cx} {cy})">{c["make"](d, R, True)}</g>', orbit_line(d, cx, cy, a, b, tl, "front"), fr)
+    x, y, size, fs, lh = (24, 266, 50, 18, 25) if phone else (40, 88, 62, 20, 28)
     p, _ = title(c["name"], size, x - 2, y)
     d.add(f'<path d="{p}" fill="{t["fg"]}"/>')
     for i, l in enumerate(c["problem"]):
-        d.add(f'<text x="{x}" y="{n(y+(38 if phone else 46)+i*lh)}" font-size="{fs}" fill="{t["fg"]}">{escape(l)}</text>')
-    yt = y + (128 if phone else 146)
-    for i, l in enumerate(c["tech"]):
-        d.add(f'<text x="{x}" y="{n(yt+i*21)}" font-size="15.5" fill="{t["fg"]}" fill-opacity="{t["soft"]}">{escape(l)}</text>')
-    if phone:
-        d.add(status(d, 24, 34, c["done"]))
-    else:
-        d.add(status(d, 40, 304, c["done"]))
+        d.add(f'<text x="{x}" y="{y+(34 if phone else 40)+i*lh}" font-size="{fs}" fill="{t["fg"]}">{escape(l)}</text>')
+    ys = 364 if phone else 216
+    d.add(status(d, x, ys, c["done"]))
+    if c["tech"]:
+        d.add(f'<text x="{W-24 if phone else 190}" y="{ys+6}" font-size="{13.5 if phone else 16}"{" text-anchor=\'end\'" if phone else ""} fill="{t["fg"]}" fill-opacity="{t["soft"]}">{escape(c["tech"])}</text>')
     d.save(f'card-{key}-{"phone-" if phone else ""}{theme}.svg')
 
 
 # ---------- pulsante ----------
 def button():
-    d = Doc(420, 88, "dark", "Entra in orbita", "Pulsante: apre il sito 3D interattivo.")
+    d = Doc(420, 88, "dark", "Enter orbit", "Button: opens the interactive 3D site.")
     d.add(f'<rect x="2" y="2" width="416" height="84" rx="42" fill="{SOLE}" stroke="{NOTTE}" stroke-width="3"/>')
-    p, _ = title("Entra in orbita", 40, 112, 58)
+    p, _ = title("Enter orbit", 42, 128, 59)
     bk, fr = orbiter(d, 62, 44, 25, 10, -24, 6, 40, f'<circle r="5.5" fill="{CARTA}" stroke="{NOTTE}" stroke-width="2"/>', k=.25)
     ring = f'<ellipse transform="translate(62 44) rotate(-24)" rx="25" ry="10" fill="none" stroke="{NOTTE}" stroke-width="1.5" opacity=".55"/>'
     d.add(ring, bk, f'<circle cx="62" cy="44" r="13" fill="{BRACE}"/>', fr, f'<path d="{p}" fill="{NOTTE}"/>')
-    d.add(f'<path class="a go" d="M354 44h24M368 33l11 11-11 11" fill="none" stroke="{NOTTE}" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>')
+    d.add(f'<path class="a go" d="M328 44h24M342 33l11 11-11 11" fill="none" stroke="{NOTTE}" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>')
     d.css.append(f".go{{animation:go 1.6s {SINE} infinite alternate}}@keyframes go{{from{{transform:translateX(-5px)}}to{{transform:translateX(5px)}}}}")
-    d.save("entra-in-orbita.svg")
+    d.save("enter-orbit.svg")
 
 
 # ---------- come lavoro ----------
-STEPS = [("Idea", "Definisco problema", "e obiettivo"), ("Agenti", "Claude Code e", "Copilot costruiscono"),
-         ("Revisione", "Controllo il lavoro", "e lo correggo"), ("Pubblicazione", "Il prodotto", "va online")]
+STEPS = [("Idea", "I set the goal"), ("Agents", "AI builds it"), ("Review", "I check and fix"), ("Launch", "It goes live")]
 
 
 def flow(theme, phone=False):
-    W, H = (360, 640) if phone else (880, 330)
-    d = Doc(W, H, theme, "Come lavoro: idea, agenti, revisione, pubblicazione",
-            "Un'idea parte da me, gli agenti AI la costruiscono, io la controllo e poi va online. Lo stesso pianeta prende forma a ogni passo.")
+    W, H = (360, 560) if phone else (880, 280)
+    d = Doc(W, H, theme, "How I work: idea, agents, review, launch",
+            "I set the goal, AI agents build, I review, then it goes live. The same planet takes shape at each step.")
     t = d.th
-    space(d, W if not phone else 180, -40 if not phone else H + 40, seed=5, count=40, quiet=(150, 20, 200, 600) if phone else (30, 215, 820, 100))
+    d.add(f'<rect width="{W}" height="{H}" fill="{t["bg"]}"/>')
     R = 40 if phone else 46
-    pts = [(84, 86 + i * 156) for i in range(4)] if phone else [(118 + i * 215, 118) for i in range(4)]
+    pts = [(84, 76 + i * 136) for i in range(4)] if phone else [(118 + i * 215, 100) for i in range(4)]
     D = 16
     # rotta e impulso che la percorre
     (x0, y0), (x1, y1) = pts[0], pts[3]
     d.add(f'<path d="M{x0} {y0}L{x1} {y1}" stroke="{t["line"]}" stroke-width="1.5" stroke-dasharray="2 7" stroke-linecap="round" opacity=".7"/>')
-    step = 156 if phone else 215
+    step = 136 if phone else 215
     ax = "Y" if phone else "X"
     kf = "".join(f"{a}%,{b}%{{transform:translate{ax}({v*step}px)}}" for a, b, v in [(0, 10, 0), (24, 36, 1), (50, 62, 2), (76, 90, 3)])
     d.css.append(f".imp{{animation:imp {D}s {SINE} infinite}}@keyframes imp{{{kf}100%{{transform:translate{ax}({3*step}px)}}}}"
@@ -531,29 +515,29 @@ def flow(theme, phone=False):
     moon = f'<circle r="6" fill="{CARTA}" stroke="{NOTTE}" stroke-width="1.5"/>'
     bk, fr = orbiter(d, x, y, a, b, -18, 10, 50, moon, k=.25)
     d.add(orbit_line(d, x, y, a, b, -18, "back", 1.5, .8), bk, f'<g transform="translate({x} {y})"><circle r="{R}" fill="{lit}"/>{shade_for(d, R, dark=.6)}</g>', orbit_line(d, x, y, a, b, -18, "front", 1.5, .66), fr)
-    for i, ((x, y), (h, l1, l2)) in enumerate(zip(pts, STEPS)):
+    for i, ((x, y), (h, l1)) in enumerate(zip(pts, STEPS)):
         if phone:
-            p, _ = title(h, 31, 166, y - 8)
-            d.add(f'<path d="{p}" fill="{t["fg"]}"/><text x="166" y="{y+16}" font-size="15.5" fill="{t["fg"]}">{l1}</text><text x="166" y="{y+36}" font-size="15.5" fill="{t["fg"]}">{l2}</text>')
+            p, _ = title(h, 33, 166, y + 2)
+            d.add(f'<path d="{p}" fill="{t["fg"]}"/><text x="166" y="{y+28}" font-size="17" fill="{t["fg"]}">{l1}</text>')
         else:
-            p, _ = title(h, 34, x, 246, "middle")
-            d.add(f'<path d="{p}" fill="{t["fg"]}"/><text x="{x}" y="273" font-size="16" text-anchor="middle" fill="{t["fg"]}">{l1}</text><text x="{x}" y="294" font-size="16" text-anchor="middle" fill="{t["fg"]}">{l2}</text>')
-    d.save(f'come-lavoro-{"phone-" if phone else ""}{theme}.svg')
+            p, _ = title(h, 36, x, 218, "middle")
+            d.add(f'<path d="{p}" fill="{t["fg"]}"/><text x="{x}" y="246" font-size="17.5" text-anchor="middle" fill="{t["fg"]}">{l1}</text>')
+    d.save(f'how-i-work-{"phone-" if phone else ""}{theme}.svg')
 
 
 # ---------- satelliti dei visitatori: qui solo il modello, li aggiunge .github/satelliti/satelliti.py ----------
 def visitors(theme, phone=False):
     W, H = (360, 520) if phone else (880, 460)
-    d = Doc(W, H, theme, "Lancia il tuo satellite", "@@DESC@@")
+    d = Doc(W, H, theme, "Launch your satellite", "@@DESC@@")
     t = d.th
     cx, cy = (180, 306) if phone else (440, 258)
     space(d, cx, cy, seed=9, count=40 if phone else 70, quiet=(14, 14, 330, 96) if phone else (30, 20, 400, 90))
     rings = [(50, 50), (96, 98), (142, 148)] if phone else [(150, 52), (265, 98), (380, 146)]
-    d.add(*[orbit_line(d, cx, cy, a, b, 0, "back", ticks=i == 2) for i, (a, b) in enumerate(rings)], "@@DIETRO@@")
+    d.add(*[orbit_line(d, cx, cy, a, b, 0, "back", op=t["lo"] * .8) for i, (a, b) in enumerate(rings)], "@@DIETRO@@")
     R = 26 if phone else 36
     d.add(sun(d, cx, cy, R))
-    d.add(*[orbit_line(d, cx, cy, a, b, 0, "front", ticks=i == 2) for i, (a, b) in enumerate(rings)], "@@DAVANTI@@")
-    p, _ = title("Lancia il tuo satellite", 37 if phone else 46, 24 if phone else 40, 56 if phone else 64)
+    d.add(*[orbit_line(d, cx, cy, a, b, 0, "front", op=t["lo"] * .8) for i, (a, b) in enumerate(rings)], "@@DAVANTI@@")
+    p, _ = title("Launch your satellite", 37 if phone else 46, 24 if phone else 40, 56 if phone else 64)
     d.add(f'<path d="{p}" fill="{t["fg"]}"/><text x="{24 if phone else 40}" y="{82 if phone else 94}" font-size="{16 if phone else 18}" fill="{t["fg"]}">@@CONTA@@</text>')
     global OUT
     keep, OUT = OUT, ROOT / ".github/satelliti"
@@ -569,9 +553,9 @@ def site():
     hero("dark", False, site=True)
     hero("dark", True, site=True)
     for key, c in CARDS.items():
-        d = Doc(320, 280, "dark", c["name"], "Pianeta del progetto " + c["name"])
+        d = Doc(320, 280, "dark", c["name"], "Planet of the project " + c["name"])
         d.add(f'<g transform="translate(150 140)">{c["make"](d, 104, True)}</g>')
-        d.save(f"pianeta-{key}.svg")
+        d.save(f"planet-{key}.svg")
     OUT = keep
 
 

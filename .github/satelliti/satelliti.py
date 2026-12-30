@@ -12,7 +12,7 @@ from pathlib import Path
 QUI = Path(__file__).resolve().parent
 RADICE = QUI.parent.parent
 DATI = QUI / "equipaggio.json"
-TITOLO = "Lancia il mio satellite"
+TITOLO = "Launch my satellite"
 MAX = 24
 # regole di GitHub: 1-39 caratteri, lettere, cifre e trattini singoli, mai ai bordi
 USER = re.compile(r"[A-Za-z0-9](?:-?[A-Za-z0-9]){0,38}", re.ASCII)
@@ -43,7 +43,7 @@ def f(v):
 
 def corpo(u, tinta, fg, bg, phone):
     lim = 12 if phone else 16
-    nome = "il tuo nome" if u is None else escape(u if len(u) <= lim else u[:lim - 1] + "\u2026", quote=True)
+    nome = "your name" if u is None else escape(u if len(u) <= lim else u[:lim - 1] + "\u2026", quote=True)
     k = .75 if phone else .85
     pan = "".join(f'<path d="M{x} -4.5h12v9h-12zM{x+4} -4.5v9M{x+8} -4.5v9" fill="#9CCFCB" stroke="#0A1F26"/>' for x in (-17, 5))
     return (f'<g transform="scale({k})">{pan}<path d="M0 -6V-11" stroke="{fg}"/><circle cy="-12" r="2" fill="{tinta}"/>'
@@ -83,16 +83,16 @@ def disegna(equipaggio, dest=None):
     dest = dest or RADICE / "assets"
     equipaggio = [u for u in equipaggio if valido(u)]  # anche il file dati viene ricontrollato
     tot = len(equipaggio)
-    conta = "Nessun satellite in orbita: il primo posto è tuo." if not tot else "1 satellite in orbita. Aggiungi il tuo." if tot == 1 else f"{tot} satelliti in orbita. Aggiungi il tuo."
-    desc = conta + (" Gli ultimi: " + ", ".join(equipaggio[-MAX:]) + "." if tot else "")
+    conta = "The first spot is yours." if not tot else "1 satellite in orbit. Add yours." if tot == 1 else f"{tot} satellites in orbit. Add yours."
+    desc = conta + (" Latest: " + ", ".join(equipaggio[-MAX:]) + "." if tot else "")
     for tema in ("dark", "light"):
         for phone in (False, True):
             nome = f'{"phone-" if phone else ""}{tema}.svg'
             dietro, davanti = orbita(equipaggio, tema, phone)
             t = (QUI / f"modello-{nome}").read_text()
-            for k, v in (("@@DESC@@", escape(desc)), ("@@CONTA@@", escape("Il primo posto in orbita è tuo." if phone and not tot else conta)), ("@@DIETRO@@", dietro), ("@@DAVANTI@@", davanti)):
+            for k, v in (("@@DESC@@", escape(desc)), ("@@CONTA@@", escape(conta)), ("@@DIETRO@@", dietro), ("@@DAVANTI@@", davanti)):
                 t = t.replace(k, v)
-            (dest / f"satelliti-{nome}").write_text(t)
+            (dest / f"satellites-{nome}").write_text(t)
 
 
 # ---------- GitHub ----------
@@ -102,9 +102,9 @@ def run(*args):
 
 
 RISPOSTE = {
-    "nuovo": "Satellite in orbita, @{u}. Lo vedi nel [profilo](https://github.com/{o}) entro qualche minuto.\n\nYour satellite is in orbit.",
-    "presente": "Il tuo satellite è già in orbita, @{u}: ne basta uno a testa.\n\nYour satellite is already in orbit.",
-    "rifiutato": "Questo account non può lanciare un satellite: accetto solo utenti normali di GitHub.\n\nOnly regular GitHub users can launch a satellite.",
+    "nuovo": "Your satellite is in orbit, @{u}. It shows up on the [profile](https://github.com/{o}) within a few minutes.",
+    "presente": "Your satellite is already in orbit, @{u}. One each is enough.",
+    "rifiutato": "Only regular GitHub users can launch a satellite.",
 }
 
 
@@ -125,7 +125,7 @@ def main():
         run("git", "config", "user.name", "github-actions[bot]")
         run("git", "config", "user.email", "41898282+github-actions[bot]@users.noreply.github.com")
         run("git", "add", "assets", ".github/satelliti/equipaggio.json")
-        run("git", "commit", "-m", "Nuovo satellite in orbita")
+        run("git", "commit", "-m", "New satellite in orbit")
         run("git", "pull", "--rebase")
         run("git", "push")
     for num, u, e in esiti:

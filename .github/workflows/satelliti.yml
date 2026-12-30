@@ -1,4 +1,4 @@
-name: Lancia un satellite
+name: Launch a satellite
 
 on:
   issues:
@@ -16,7 +16,7 @@ concurrency:
 jobs:
   lancio:
     # confronto fatto da GitHub, il titolo non arriva mai a una shell
-    if: github.event.issue.title == 'Lancia il mio satellite'
+    if: github.event.issue.title == 'Launch my satellite'
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:

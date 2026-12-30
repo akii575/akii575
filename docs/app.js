@@ -2,7 +2,7 @@ import { creaScena } from './scena.js';
 
 const radice = document.documentElement;
 const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
-const ID = ['orbit', 'monitor', 'negozio', 'pizzeria'];
+const ID = ['orbit', 'monitor', 'store', 'pizzeria'];
 const TESTI = {
   it: { titolo: 'Mattia Apicella, sviluppo web con agenti AI', scena: 'Sistema orbitale 3D. Frecce per cambiare pianeta, più e meno per lo zoom, Esc per uscire.', lingua: 'Lingua', nav: 'Progetti', pizza: 'Il nucleo è cotto a puntino.', sole: 'Forno spento. Si torna in orbita.' },
   en: { titolo: 'Mattia Apicella, web development with AI agents', scena: '3D orbital system. Arrow keys change planet, plus and minus zoom, Esc exits.', lingua: 'Language', nav: 'Projects', pizza: 'The core is baked to perfection.', sole: 'Oven off. Back to orbit.' },
@@ -13,7 +13,7 @@ function lingua(l, salva) {
   radice.lang = l;
   const t = TESTI[l];
   document.title = t.titolo;
-  $('#scena').setAttribute('aria-label', t.scena);
+  $('#scena')?.setAttribute('aria-label', t.scena);
   $('.lingua').setAttribute('aria-label', t.lingua);
   $('nav').setAttribute('aria-label', t.nav);
   $$('[data-lingua]').forEach(b => b.setAttribute('aria-pressed', b.dataset.lingua === l));
@@ -60,12 +60,13 @@ function sposta(d) {
 function forno() { avviso(scena.pizza() ? 'pizza' : 'sole'); }
 
 function statica() {
+  scena?.ferma();
   scena = null;
   radice.classList.remove('tre-d', 'dentro', 'pronto');
   if (location.hash) $(location.hash)?.scrollIntoView();
 }
 
-lingua(radice.lang === 'en' ? 'en' : 'it');
+lingua(radice.lang === 'it' ? 'it' : 'en');
 $$('[data-lingua]').forEach(b => b.addEventListener('click', () => lingua(b.dataset.lingua, true)));
 
 if (radice.classList.contains('tre-d')) {
