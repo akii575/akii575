@@ -1,3 +1,4 @@
+<p>
 <a href="https://akii575.github.io/akii575/">
 <picture>
   <source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/akii575/akii575/main/assets/hero-phone-dark.svg">
@@ -6,6 +7,7 @@
   <img src="https://raw.githubusercontent.com/akii575/akii575/main/assets/hero-light.svg" width="100%" alt="Mattia Apicella. Costruisco prodotti web coordinando agenti AI. Disponibile per collaborazioni e lavori. Il nome attraversa un sole, con i progetti che gli orbitano attorno come pianeti.">
 </picture>
 </a>
+</p>
 
 <p align="center">
   <a href="https://akii575.github.io/akii575/"><img src="https://raw.githubusercontent.com/akii575/akii575/main/assets/entra-in-orbita.svg" width="340" alt="Entra in orbita: apri il sito 3D interattivo"></a>
@@ -15,6 +17,7 @@
 
 I progetti sono pianeti, gli agenti AI i loro satelliti. Il codice è privato: qui trovi cosa fanno e perché esistono.
 
+<p>
 <a href="https://akii575.github.io/akii575/#orbit">
 <picture>
   <source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/akii575/akii575/main/assets/card-orbit-phone-dark.svg">
@@ -23,6 +26,7 @@ I progetti sono pianeti, gli agenti AI i loro satelliti. Il codice è privato: q
   <img src="https://raw.githubusercontent.com/akii575/akii575/main/assets/card-orbit-light.svg" width="100%" alt="Orbit, in corso. Vita, progetti e agenti riuniti in un unico spazio 3D personale. Next.js, Supabase, Vercel, widget Scriptable.">
 </picture>
 </a>
+</p>
 
 <details>
 <summary>Dettagli su Orbit</summary>
@@ -34,6 +38,7 @@ Orbit è una PWA: si apre dal browser e si installa come un'app. Mostra vita, pr
 
 </details>
 
+<p>
 <a href="https://akii575.github.io/akii575/#monitor">
 <picture>
   <source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/akii575/akii575/main/assets/card-monitor-phone-dark.svg">
@@ -42,6 +47,7 @@ Orbit è una PWA: si apre dal browser e si installa come un'app. Mostra vita, pr
   <img src="https://raw.githubusercontent.com/akii575/akii575/main/assets/card-monitor-light.svg" width="100%" alt="Agent Monitor, concluso. Lo stato degli agenti di coding a colpo d'occhio, in stile terminale. Web, iPhone e Windows.">
 </picture>
 </a>
+</p>
 
 <details>
 <summary>Dettagli su Agent Monitor</summary>
@@ -53,6 +59,7 @@ Quando più agenti lavorano insieme serve sapere cosa sta facendo ciascuno. Agen
 
 </details>
 
+<p>
 <a href="https://akii575.github.io/akii575/#negozio">
 <picture>
   <source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/akii575/akii575/main/assets/card-negozio-phone-dark.svg">
@@ -61,6 +68,7 @@ Quando più agenti lavorano insieme serve sapere cosa sta facendo ciascuno. Agen
   <img src="https://raw.githubusercontent.com/akii575/akii575/main/assets/card-negozio-light.svg" width="100%" alt="Negozio bambini, in corso. E-commerce di abbigliamento per bambini, per un cliente. Shopify.">
 </picture>
 </a>
+</p>
 
 <details>
 <summary>Dettagli su Negozio bambini</summary>
@@ -72,6 +80,7 @@ Un negozio online su Shopify, in costruzione per un cliente. L'obiettivo: arriva
 
 </details>
 
+<p>
 <a href="https://akii575.github.io/akii575/#pizzeria">
 <picture>
   <source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/akii575/akii575/main/assets/card-pizzeria-phone-dark.svg">
@@ -80,6 +89,7 @@ Un negozio online su Shopify, in costruzione per un cliente. L'obiettivo: arriva
   <img src="https://raw.githubusercontent.com/akii575/akii575/main/assets/card-pizzeria-light.svg" width="100%" alt="Gestionale Pizzeria, concluso. Ordini, consegne e magazzino in un solo posto, con la stampa automatica in cucina.">
 </picture>
 </a>
+</p>
 
 <details>
 <summary>Dettagli su Gestionale Pizzeria</summary>
@@ -93,15 +103,18 @@ Raccoglie ordini, consegne e magazzino, e stampa le comande in cucina in automat
 
 ## Come lavoro
 
+<p>
 <picture>
   <source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/akii575/akii575/main/assets/come-lavoro-phone-dark.svg">
   <source media="(max-width: 600px)" srcset="https://raw.githubusercontent.com/akii575/akii575/main/assets/come-lavoro-phone-light.svg">
   <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/akii575/akii575/main/assets/come-lavoro-dark.svg">
   <img src="https://raw.githubusercontent.com/akii575/akii575/main/assets/come-lavoro-light.svg" width="100%" alt="Quattro passi. Idea: definisco problema e obiettivo. Agenti: Claude Code e Copilot costruiscono. Revisione: controllo il lavoro e lo correggo. Pubblicazione: il prodotto va online.">
 </picture>
+</p>
 
 ## Lancia il tuo satellite
 
+<p>
 <a href="https://github.com/akii575/akii575/issues/new?title=Lancia%20il%20mio%20satellite&body=Premi%20il%20pulsante%20verde%20per%20lanciare%20il%20satellite.%20Non%20serve%20scrivere%20altro.%0A%0APress%20the%20green%20button%20to%20launch.%20Nothing%20else%20to%20write.">
 <picture>
   <source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/akii575/akii575/main/assets/satelliti-phone-dark.svg">
@@ -110,6 +123,7 @@ Raccoglie ordini, consegne e magazzino, e stampa le comande in cucina in automat
   <img src="https://raw.githubusercontent.com/akii575/akii575/main/assets/satelliti-light.svg" width="100%" alt="Le orbite con i satelliti dei visitatori, ciascuno con il suo username GitHub.">
 </picture>
 </a>
+</p>
 
 [**Lancia il tuo satellite**](https://github.com/akii575/akii575/issues/new?title=Lancia%20il%20mio%20satellite&body=Premi%20il%20pulsante%20verde%20per%20lanciare%20il%20satellite.%20Non%20serve%20scrivere%20altro.%0A%0APress%20the%20green%20button%20to%20launch.%20Nothing%20else%20to%20write.): si apre una issue già compilata, tu la invii. Entro qualche minuto il tuo username entra in orbita e la issue si chiude da sola.
 
