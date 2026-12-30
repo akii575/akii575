@@ -357,7 +357,7 @@ def hero(theme, phone=False, site=False):
         orbs = [(236, 90), (296, 113), (356, 136), (412, 157)]
         rad = [25, 30, 32, 33]
     makers = [p_pizza, p_monitor, p_shop, p_orbit]
-    periods, starts = [44, 62, 84, 110], ([84, 306, 128, 252] if phone else [97, 312, 142, 236])
+    periods, starts = [18, 25, 34, 45], ([84, 306, 128, 252] if phone else [97, 312, 142, 236])
     back, front = [], []
     for i, (a, b) in enumerate(orbs):
         last = i == 3
@@ -369,7 +369,7 @@ def hero(theme, phone=False, site=False):
         back.append(bk); front.append(fr)
     # agenti: orbite piu' strette, veloci e molto inclinate
     k = .62 if phone else 1
-    for a, b, tl, T, s0 in [(208, 40, 38, 26, 172), (226, 46, -52, 34, 325)] if phone else [(208, 40, 38, 26, 200), (226, 46, -52, 34, 12)]:
+    for a, b, tl, T, s0 in [(208, 40, 38, 12, 172), (226, 46, -52, 16, 325)] if phone else [(208, 40, 38, 12, 200), (226, 46, -52, 16, 12)]:
         a, b = a * k, b * k
         bk, fr = orbiter(d, cx, cy, a, b, tl, T, s0, satellite(d, 7.5 if phone else 10), k=.25)
         back.append(bk); front.append(fr)
@@ -429,7 +429,7 @@ def card(key, theme, phone=False):
     cx, cy, R = (196, 116, 74) if phone else (690, 130, 88)
     d.add(f'<rect width="{W}" height="{H}" fill="{t["bg"]}"/>')
     a, b, tl = 1.75 * R, .44 * R, -16
-    bk, fr = orbiter(d, cx, cy, a, b, tl, 30, 150, satellite(d, 9 if phone else 11), k=.3)
+    bk, fr = orbiter(d, cx, cy, a, b, tl, 14, 150, satellite(d, 9 if phone else 11), k=.3)
     d.add(orbit_line(d, cx, cy, a, b, tl, "back"), bk, f'<g transform="translate({cx} {cy})">{c["make"](d, R, True)}</g>', orbit_line(d, cx, cy, a, b, tl, "front"), fr)
     x, y, size, fs, lh = (24, 266, 50, 18, 25) if phone else (40, 88, 62, 20, 28)
     p, _ = title(c["name"], size, x - 2, y)

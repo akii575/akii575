@@ -22,7 +22,7 @@ Le sfumature mescolano solo questi cinque colori o la loro opacità.
 
 ## Movimento
 - Oscillazioni e orbite: `cubic-bezier(.364, 0, .636, 1)`. Rotazioni e scorrimenti: `linear`.
-- Pianeti 44, 62, 84, 110 s. Volo verso un pianeta 2,1 s. Agenti 26-46 s. Dettagli 4-20 s. Stelle 180-420 s.
+- Pianeti 18, 25, 34, 45 s (30 s tutti nel sito in verticale: girano insieme e non si urtano). Volo verso un pianeta 2,1 s. Agenti 12-16 s, satelliti dei visitatori 24-48 s. Dettagli 4-20 s. Stelle 180-420 s.
 - Solo `transform`, `opacity` e `stroke-dashoffset`. Con `prefers-reduced-motion` tutto resta in posa.
 
 ## Corpi

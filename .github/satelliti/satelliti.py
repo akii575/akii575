@@ -58,7 +58,7 @@ def orbita(equipaggio, tema, phone):
         equipaggio = [None]  # posto libero, mostrato come invito
     fg, bg = ("#EEF1E8", "#0A1F26") if tema == "dark" else ("#0A1F26", "#EEF1E8")
     cx, cy = (180, 306) if phone else (440, 258)
-    anelli = [(142, 148, 6, 120), (96, 98, 4, 90), (50, 50, 2, 60)] if phone else [(380, 146, 12, 120), (265, 98, 8, 90), (150, 52, 4, 60)]
+    anelli = [(142, 148, 6, 48), (96, 98, 4, 36), (50, 50, 2, 24)] if phone else [(380, 146, 12, 48), (265, 98, 8, 36), (150, 52, 4, 24)]
     resto, dietro, davanti = equipaggio[-(PHONE if phone else MAX):], "", ""
     K = .1 if phone else .22
     for a, b, posti, T in anelli:

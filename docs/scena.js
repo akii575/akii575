@@ -281,10 +281,10 @@ export async function creaScena({ tela: canvas, cartelli, id: ID, scegli, forno,
   piatto.rotation.z = .1;
   sistema.add(piatto);
   const fatti = {
-    pizzeria: [4.9, .74, pianetaPizzeria, 44, 1.2], store: [6.35, .92, pianetaNegozio, 62, 2.2], monitor: [7.8, .86, pianetaMonitor, 84, 5.3], orbit: [9.3, .95, pianetaOrbit, 110, 4.15],
+    pizzeria: [4.9, .74, pianetaPizzeria, 18, 1.2, 3.9], store: [6.35, .92, pianetaNegozio, 25, 2.2, 4.25], monitor: [7.8, .86, pianetaMonitor, 34, 5.3, 4.6], orbit: [9.3, .95, pianetaOrbit, 45, 4.15, 4.9],
   };
   const pianeti = {}, bersagli = [];
-  for (const [id, [dist, R, crea, periodo, fase]] of Object.entries(fatti)) {
+  for (const [id, [dist, R, crea, periodo, fase, stretta]] of Object.entries(fatti)) {
     const p = crea(R, seg), g = new T.Group();
     const luna = creaSatellite(R * .1, C.brace), giro = new T.Group();
     giro.rotation.set(.35, 0, .3); luna.position.x = R * 1.75; giro.add(luna);
@@ -292,14 +292,15 @@ export async function creaScena({ tela: canvas, cartelli, id: ID, scegli, forno,
     const hit = new T.Mesh(new T.SphereGeometry(R * (leggero ? 1.7 : 1.3), 12, 8));
     hit.visible = false; hit.userData.id = id;
     g.add(hit); bersagli.push(hit);
-    piatto.add(new T.LineLoop(cerchio(dist), linea), g);
+    const anello = new T.LineLoop(cerchio(1), linea);
+    piatto.add(anello, g);
     const e = document.createElement('span');
     e.dataset.id = id;
     cartelli.append(e);
-    pianeti[id] = { ...p, corpo: g, giro, luna, dist, R, periodo, fase, e, s: 1, pos: new T.Vector3() };
+    pianeti[id] = { ...p, corpo: g, giro, luna, dist, stretta, anello, R, periodo, fase, e, s: 1, pos: new T.Vector3() };
   }
   // agenti attorno al nucleo
-  const agenti = [[3.7, .9, .3, 26, 0], [4.05, -1.05, -.4, 34, 2.4]].map(([d, x, z, periodo, fase]) => {
+  const agenti = [[3.7, .9, .3, 12, 0], [4.05, -1.05, -.4, 16, 2.4]].map(([d, x, z, periodo, fase]) => {
     const asse = new T.Group(), perno = new T.Group(), s = creaSatellite(.13, C.brace);
     asse.rotation.set(x, 0, z); s.position.x = d; perno.add(s); asse.add(perno);
     sistema.add(asse);
@@ -320,8 +321,9 @@ export async function creaScena({ tela: canvas, cartelli, id: ID, scegli, forno,
     render.setSize(W, H, false);
     cam.aspect = W / H;
     nome.adatta(verticale ? 2 : 1);
-    // tutto il sistema in larghezza; in verticale contano sole e nome
-    const largo = verticale ? 10.6 : 21.2, tan = Math.tan(cam.fov * Math.PI / 360);
+    // in verticale le orbite si stringono ai lati, cosi' i pianeti restano nello schermo
+    for (const id of ID) { const p = pianeti[id]; p.anello.scale.set(verticale ? p.stretta : p.dist, 1, p.dist); }
+    const largo = verticale ? 12.2 : 21.2, tan = Math.tan(cam.fov * Math.PI / 360);
     const d = Math.max(largo / 2 / (tan * cam.aspect), (verticale ? 15 : 12.4) / 2 / tan);
     casa.set(0, Math.sin(verticale ? .5 : .34), Math.cos(verticale ? .5 : .34)).multiplyScalar(d);
     limiti();
@@ -345,7 +347,8 @@ export async function creaScena({ tela: canvas, cartelli, id: ID, scegli, forno,
     const p = pianeti[id];
     p.corpo.getWorldPosition(p.pos);
     v2.copy(p.pos).normalize();
-    o.crossVectors(su, v2).normalize().multiplyScalar(.72).addScaledVector(v2, -.62).addScaledVector(su, .34).normalize();
+    const fianco = verticale && id === 'pizzeria'; // in verticale e' vicina al sole: vista di fianco, cosi' il sole resta fuori
+    o.crossVectors(su, v2).normalize().multiplyScalar(fianco ? .94 : .72).addScaledVector(v2, fianco ? -.1 : -.62).addScaledVector(su, .34).normalize();
     return o.multiplyScalar(p.R * (verticale ? 14.5 : 8.6)).add(p.pos);
   }
   function parti(id, durata = 2.1) {
@@ -391,13 +394,16 @@ export async function creaScena({ tela: canvas, cartelli, id: ID, scegli, forno,
     if (vero < 2 && ++visti > 20) { lenti += vero > .03 ? 1 : -1; lenti = Math.max(0, lenti); if (lenti > 25 && densita > .7) { densita = Math.max(.65, densita * .8); render.setPixelRatio(densita); render.setSize(W, H, false); lenti = 0; } }
 
     for (const id of ID) {
-      const p = pianeti[id], a = p.fase - orbita / p.periodo * TAU;
-      p.corpo.position.set(Math.cos(a) * p.dist, 0, Math.sin(a) * p.dist);
+      // in verticale stesso passo e un quarto di giro di distanza: i pianeti non si urtano
+      const p = pianeti[id], a = verticale ? 1.1 + ID.indexOf(id) * TAU / 4 - orbita / 30 * TAU : p.fase - orbita / p.periodo * TAU;
+      p.corpo.position.set(Math.cos(a) * (verticale ? p.stretta : p.dist), 0, Math.sin(a) * p.dist);
       p.muovi(t);
       p.giro.rotation.y = t * .35; p.luna.rotation.y = -t * .2;
-      const s = sopra === id ? 1.18 : 1;
-      p.s += (s - p.s) * (vivo ? .12 : 1);
-      p.corpo.scale.setScalar(p.s);
+      const via = dove && dove !== id; // dentro un pianeta gli altri si ritirano: non coprono la scena
+      const s = via ? 0 : sopra === id ? 1.18 : 1;
+      p.s += (s - p.s) * (vivo ? via ? .06 : .12 : 1);
+      p.corpo.visible = p.s > .01;
+      p.corpo.scale.setScalar(Math.max(p.s, .001));
     }
     agenti.forEach(a => { a.perno.rotation.y = a.fase + orbita / a.periodo * TAU; });
     sole.u.t.value = t;
