@@ -32,7 +32,7 @@
   <source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/akii575/akii575/main/assets/card-monitor-phone-dark.svg">
   <source media="(max-width: 600px)" srcset="https://raw.githubusercontent.com/akii575/akii575/main/assets/card-monitor-phone-light.svg">
   <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/akii575/akii575/main/assets/card-monitor-dark.svg">
-  <img src="https://raw.githubusercontent.com/akii575/akii575/main/assets/card-monitor-light.svg" width="100%" alt="Agent Monitor, done. See what every coding agent is doing, at a glance. Web, iPhone, Windows.">
+  <img src="https://raw.githubusercontent.com/akii575/akii575/main/assets/card-monitor-light.svg" width="100%" alt="Agent Monitor, done. See what every coding agent is doing, on web, iPhone and Windows. JavaScript, Python, Vercel.">
 </picture>
 </a>
 </p>
@@ -54,7 +54,7 @@
   <source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/akii575/akii575/main/assets/card-pizzeria-phone-dark.svg">
   <source media="(max-width: 600px)" srcset="https://raw.githubusercontent.com/akii575/akii575/main/assets/card-pizzeria-phone-light.svg">
   <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/akii575/akii575/main/assets/card-pizzeria-dark.svg">
-  <img src="https://raw.githubusercontent.com/akii575/akii575/main/assets/card-pizzeria-light.svg" width="100%" alt="Pizzeria App, done. Orders, deliveries and stock, with automatic kitchen printing.">
+  <img src="https://raw.githubusercontent.com/akii575/akii575/main/assets/card-pizzeria-light.svg" width="100%" alt="Pizzeria App, done. Orders, deliveries and stock, with automatic kitchen printing. Node.js, Firebase, Vercel.">
 </picture>
 </a>
 </p>
