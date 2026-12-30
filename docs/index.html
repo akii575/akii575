@@ -1,10 +1,10 @@
 <!doctype html>
-<html lang="it">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Mattia Apicella, sviluppo web con agenti AI</title>
-<meta name="description" content="Costruisco prodotti web coordinando agenti AI. Esplora i miei progetti in un sistema orbitale 3D.">
+<title>Mattia Apicella, web development with AI agents</title>
+<meta name="description" content="I build web products with AI agents. Explore my projects in a 3D orbital system.">
 <meta name="theme-color" content="#0A1F26">
 <meta name="color-scheme" content="dark">
 <link rel="icon" href="img/icona.svg" type="image/svg+xml">
@@ -20,67 +20,65 @@
   <h1>Mattia Apicella</h1>
   <picture class="solo-statico">
     <source media="(max-width: 600px)" srcset="img/hero-phone-dark.svg">
-    <img src="img/hero-dark.svg" width="880" height="410" alt="Mattia Apicella: il nome attraversa un sole, con quattro pianeti in orbita.">
+    <img src="img/hero-dark.svg" width="880" height="410" alt="Mattia Apicella: the name crosses a sun orbited by four planets.">
   </picture>
-  <p class="frase"><span class="it">Costruisco prodotti web coordinando agenti AI.</span><span class="en" lang="en">I build web products by coordinating AI agents.</span></p>
-  <p class="libero"><span class="it">Disponibile per collaborazioni e lavori</span><span class="en" lang="en">Available for collaborations and work</span></p>
+  <p class="frase"><span class="it" lang="it">Costruisco prodotti web con agenti AI.</span><span class="en">I build web products with AI agents.</span></p>
+  <p class="libero"><span class="it" lang="it">Disponibile per lavori</span><span class="en">Available for work</span></p>
   <p class="contatti"><a href="mailto:mattia.apicella9@gmail.com">Email</a> <a href="https://www.linkedin.com/in/mattia-apicella-7b01a7332">LinkedIn</a> <a href="https://github.com/akii575">GitHub</a></p>
 </header>
 
-<div class="lingua" role="group"><button type="button" data-lingua="it" aria-pressed="true">IT</button><button type="button" data-lingua="en" aria-pressed="false">EN</button></div>
-<p class="aiuto solo-3d"><span class="it">Trascina per ruotare. Scegli un pianeta per entrarci.</span><span class="en" lang="en">Drag to rotate. Pick a planet to fly in.</span></p>
+<div class="lingua" role="group"><button type="button" data-lingua="en" aria-pressed="true">EN</button><button type="button" data-lingua="it" aria-pressed="false">IT</button></div>
+<p class="aiuto solo-3d"><span class="it" lang="it">Trascina, poi scegli un pianeta.</span><span class="en">Drag around, then pick a planet.</span></p>
 
 <nav>
-  <a href="#orbit"><i class="stato aperto"></i>Orbit</a>
-  <a href="#monitor"><i class="stato"></i>Agent Monitor</a>
-  <a href="#negozio"><i class="stato aperto"></i><span class="it">Negozio bambini</span><span class="en" lang="en">Kids’ store</span></a>
-  <a href="#pizzeria"><i class="stato"></i><span class="it">Pizzeria</span><span class="en" lang="en">Pizzeria</span></a>
+  <a href="#orbit">Orbit</a>
+  <a href="#monitor">Agent Monitor</a>
+  <a href="#store"><span class="it" lang="it">Negozio bambini</span><span class="en">Kids Store</span></a>
+  <a href="#pizzeria">Pizzeria</a>
 </nav>
 
 <main>
   <article id="orbit">
-    <img class="solo-statico" src="img/pianeta-orbit.svg" width="320" height="280" loading="lazy" alt="Una sfera di vetro con tre anelli che ruotano attorno a un nucleo acceso.">
+    <img class="solo-statico" src="img/planet-orbit.svg" width="320" height="280" loading="lazy" alt="A glass sphere with three rings turning around a glowing core.">
     <div>
       <h2 tabindex="-1">Orbit</h2>
-      <p class="riga"><i class="stato aperto"></i><span class="it">In corso</span><span class="en" lang="en">In progress</span></p>
-      <p class="problema"><span class="it">Vita, progetti e agenti stanno in app diverse. Orbit li riunisce in un unico spazio 3D personale.</span><span class="en" lang="en">Life, projects and agents live in different apps. Orbit brings them into one personal 3D space.</span></p>
-      <p><span class="it">È una PWA: si apre dal browser e si installa come un’app. Su iPhone, i widget Scriptable portano le informazioni nella schermata Home.</span><span class="en" lang="en">It is a PWA: it opens in the browser and installs like an app. On iPhone, Scriptable widgets bring information to the Home Screen.</span></p>
+      <p class="problema"><span class="en">Life, projects and agents in one personal 3D space. It installs like an app, with widgets for iPhone.</span><span class="it" lang="it">Vita, progetti e agenti in un unico spazio 3D personale. Si installa come un’app, con widget per iPhone.</span></p>
+      <p class="riga"><i class="stato aperto"></i><span class="en">In progress</span><span class="it" lang="it">In corso</span></p>
       <p class="tecno">Next.js, Supabase, Vercel, Scriptable</p>
     </div>
   </article>
   <article id="monitor">
-    <img class="solo-statico" src="img/pianeta-monitor.svg" width="320" height="280" loading="lazy" alt="Una sfera affettata in dischi, con righe di terminale che scorrono sui bordi.">
+    <img class="solo-statico" src="img/planet-monitor.svg" width="320" height="280" loading="lazy" alt="A sphere sliced into discs, with terminal lines scrolling along the edges.">
     <div>
       <h2 tabindex="-1">Agent Monitor</h2>
-      <p class="riga"><i class="stato"></i><span class="it">Concluso</span><span class="en" lang="en">Completed</span></p>
-      <p class="problema"><span class="it">Più agenti al lavoro insieme: chi procede, chi aspetta? Qui lo stato si legge a colpo d’occhio.</span><span class="en" lang="en">Several agents working at once: who is moving, who is waiting? Here you read their status at a glance.</span></p>
-      <p><span class="it">Mostra lo stato degli agenti di coding in stile terminale, ovunque ti trovi.</span><span class="en" lang="en">It shows the status of coding agents, terminal style, wherever you are.</span></p>
-      <p class="tecno"><span class="it">Web, iPhone e Windows</span><span class="en" lang="en">Web, iPhone and Windows</span></p>
+      <p class="problema"><span class="en">See what every coding agent is doing, at a glance, terminal style.</span><span class="it" lang="it">Cosa sta facendo ogni agente di coding, a colpo d’occhio, in stile terminale.</span></p>
+      <p class="riga"><i class="stato"></i><span class="en">Done</span><span class="it" lang="it">Concluso</span></p>
+      <p class="tecno">Web, iPhone, Windows</p>
     </div>
   </article>
-  <article id="negozio">
-    <img class="solo-statico" src="img/pianeta-negozio.svg" width="320" height="280" loading="lazy" alt="Un gomitolo di lana colorata con un filo libero.">
+  <article id="store">
+    <img class="solo-statico" src="img/planet-store.svg" width="320" height="280" loading="lazy" alt="A ball of coloured yarn with a loose thread.">
     <div>
-      <h2 tabindex="-1"><span class="it">Negozio bambini</span><span class="en" lang="en">Kids’ clothing store</span></h2>
-      <p class="riga"><i class="stato aperto"></i><span class="it">In corso</span><span class="en" lang="en">In progress</span></p>
-      <p class="problema"><span class="it">Abbigliamento per bambini online, per un cliente: dalla scelta sul telefono al pagamento.</span><span class="en" lang="en">Children’s clothing online, for a client: from browsing on the phone to checkout.</span></p>
+      <h2 tabindex="-1"><span class="en">Kids Store</span><span class="it" lang="it">Negozio bambini</span></h2>
+      <p class="problema"><span class="en">Children’s clothing online, built for a client.</span><span class="it" lang="it">Abbigliamento per bambini online, per un cliente.</span></p>
+      <p class="riga"><i class="stato aperto"></i><span class="en">In progress</span><span class="it" lang="it">In corso</span></p>
       <p class="tecno">Shopify</p>
     </div>
   </article>
   <article id="pizzeria">
-    <img class="solo-statico" src="img/pianeta-pizzeria.svg" width="320" height="280" loading="lazy" alt="Un pianeta di crosta tagliato a metà, con una fetta che si stacca e mostra gli strati.">
+    <img class="solo-statico" src="img/planet-pizzeria.svg" width="320" height="280" loading="lazy" alt="A planet of baked crust, sliced open to show its layers.">
     <div>
-      <h2 tabindex="-1"><span class="it">Gestionale Pizzeria</span><span class="en" lang="en">Pizzeria management</span></h2>
-      <p class="riga"><i class="stato"></i><span class="it">Concluso</span><span class="en" lang="en">Completed</span></p>
-      <p class="problema"><span class="it">Ordini, consegne e magazzino in un solo posto, con la stampa automatica in cucina.</span><span class="en" lang="en">Orders, deliveries and stock in one place, with automatic kitchen printing.</span></p>
+      <h2 tabindex="-1"><span class="en">Pizzeria App</span><span class="it" lang="it">Gestionale Pizzeria</span></h2>
+      <p class="problema"><span class="en">Orders, deliveries and stock, with automatic kitchen printing.</span><span class="it" lang="it">Ordini, consegne e magazzino, con stampa automatica in cucina.</span></p>
+      <p class="riga"><i class="stato"></i><span class="en">Done</span><span class="it" lang="it">Concluso</span></p>
     </div>
   </article>
 </main>
 
 <div class="comandi solo-3d" hidden>
-  <button type="button" class="freccia" data-vai="-1"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg><span class="sr"><span class="it">Progetto precedente</span><span class="en" lang="en">Previous project</span></span></button>
-  <button type="button" class="freccia" data-vai="1"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg><span class="sr"><span class="it">Progetto successivo</span><span class="en" lang="en">Next project</span></span></button>
-  <button type="button" data-vai="0"><span class="it">Torna al sistema</span><span class="en" lang="en">Back to system</span></button>
+  <button type="button" class="freccia" data-vai="-1"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg><span class="sr"><span class="it" lang="it">Progetto precedente</span><span class="en">Previous project</span></span></button>
+  <button type="button" class="freccia" data-vai="1"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg><span class="sr"><span class="it" lang="it">Progetto successivo</span><span class="en">Next project</span></span></button>
+  <button type="button" data-vai="0"><span class="it" lang="it">Indietro</span><span class="en">Back</span></button>
 </div>
 <p id="avviso" role="status"></p>
 <script type="module" src="app.js"></script>

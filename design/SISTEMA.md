@@ -18,7 +18,7 @@ Le sfumature mescolano solo questi cinque colori o la loro opacità.
 - Testi: il font di sistema del dispositivo.
 
 ## Linee
-1 px orbite, 1,5 px strumenti, 3 px stato. L'orbita esterna è un binario graduato.
+1 px orbite, 1,5 px strumenti, 3 px stato. Poche linee, nessuna decorazione che non serva.
 
 ## Movimento
 - Oscillazioni e orbite: `cubic-bezier(.364, 0, .636, 1)`. Rotazioni e scorrimenti: `linear`.
@@ -31,8 +31,8 @@ Le sfumature mescolano solo questi cinque colori o la loro opacità.
 | Nucleo (Mattia) | sole attraversato dal nome | la superficie scorre, l'alone respira |
 | Orbit | sfera di vetro, tre anelli: vita, progetti, agenti | gli anelli ruotano su assi diversi |
 | Agent Monitor | sfera affettata in dischi di metallo scuro | righe di terminale scorrono sui bordi, un cursore lampeggia |
-| Negozio bambini | gomitolo di lana con filo libero | rotola, il filo ondeggia |
-| Pizzeria | pianeta di crosta tagliato, con gli strati a vista | la fetta si stacca e rientra |
+| Kids Store | gomitolo di lana con filo libero | rotola, il filo ondeggia |
+| Pizzeria App | pianeta di crosta tagliato, con gli strati a vista | la fetta si stacca e rientra |
 | Agenti AI | satelliti con due pannelli | orbite strette e veloci |
 
 Nel sito le stesse forme sono in 3D (`docs/scena.js`) e la luce viene dal nucleo.

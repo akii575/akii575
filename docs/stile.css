@@ -31,7 +31,7 @@ nav a{gap:10px;text-decoration:none;font-weight:600}
 .tecno{color:var(--ghiaccio)}
 .lingua{display:flex;gap:2px;position:absolute;top:var(--m);right:var(--m);z-index:5}
 .lingua button{border-color:transparent;padding:0;width:44px;opacity:.75}
-.lingua [aria-pressed=true]{border-color:var(--sole);opacity:1;font-weight:700}
+.lingua [aria-pressed=true]{color:var(--sole);opacity:1;font-weight:700}
 #avviso{position:fixed;left:50%;top:84px;transform:translate(-50%,-16px);background:var(--sole);color:var(--notte);font-weight:650;padding:10px 20px;border-radius:99px;opacity:0;pointer-events:none;transition:opacity .4s,transform .4s var(--sine);z-index:9;max-width:90vw}
 #avviso.su{opacity:1;transform:translate(-50%,0)}
 
@@ -58,7 +58,7 @@ html:not(.tre-d) article img{width:100%;height:auto}
 #etichette span{position:fixed;left:0;top:0;font-weight:600;font-size:15px;white-space:nowrap;pointer-events:none;text-shadow:0 0 6px var(--notte),0 0 2px var(--notte),0 1px 3px var(--notte);transition:opacity .4s}
 #etichette span.sopra{color:var(--sole)}
 .tre-d header{position:fixed;left:var(--m);bottom:calc(var(--m) - 8px);max-width:min(46vw,620px);transition:opacity .5s,visibility .5s}
-.tre-d nav{position:fixed;right:var(--m);bottom:calc(var(--m) - 8px);display:grid;grid-template-columns:auto auto;gap:0 30px;transition:opacity .5s,visibility .5s}
+.tre-d nav{position:fixed;right:var(--m);bottom:calc(var(--m) - 8px);display:grid;grid-auto-flow:column;gap:0 28px;transition:opacity .5s,visibility .5s}
 .tre-d body::after{content:"";position:fixed;inset:auto 0 0;height:min(34vh,250px);background:linear-gradient(transparent,var(--velo) 78%);pointer-events:none}
 .tre-d :is(header,nav,.comandi){z-index:2}
 .tre-d article{z-index:1}
@@ -74,7 +74,7 @@ html:not(.tre-d) article img{width:100%;height:auto}
 .tre-d.dentro :is(header,nav,.aiuto){opacity:0;visibility:hidden}
 @media(max-width:760px),(max-aspect-ratio:1/1){
   .tre-d header{right:var(--m);max-width:none;bottom:calc(112px + env(safe-area-inset-bottom))}
-  .tre-d nav{left:var(--m);bottom:calc(12px + env(safe-area-inset-bottom));grid-template-columns:1fr 1fr;border-top:1px solid var(--filo);padding-top:4px;gap:0 12px}
+  .tre-d nav{left:var(--m);bottom:calc(12px + env(safe-area-inset-bottom));grid-auto-flow:row;grid-template-columns:1fr 1fr;border-top:1px solid var(--filo);padding-top:4px;gap:0 12px}
   .tre-d .aiuto{max-width:62vw;top:var(--m)}
   .tre-d article{top:auto;transform:none;right:0;left:0;width:auto;bottom:calc(74px + env(safe-area-inset-bottom));padding:20px var(--m) 14px;max-height:52vh;overflow:auto;background:linear-gradient(transparent,var(--velo) 28px)}
   .tre-d article>div{gap:10px}

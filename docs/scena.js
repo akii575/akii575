@@ -55,7 +55,7 @@ void main(){
 }`,
   }));
   const alone = new T.Sprite(new T.SpriteMaterial({
-    depthWrite: false, transparent: true, blending: T.AdditiveBlending, opacity: .75,
+    depthWrite: false, transparent: true, blending: T.AdditiveBlending, opacity: .6,
     map: tela(256, 256, (g, w) => {
       const q = g.createRadialGradient(w / 2, w / 2, 0, w / 2, w / 2, w / 2);
       [[0, 1], [.38, .9], [.46, .42], [.62, .16], [.8, .05], [1, 0]].forEach(([s, a]) => q.addColorStop(s, `rgba(${s < .45 ? '244,183,64' : '240,120,50'},${a})`));
@@ -263,7 +263,7 @@ export async function creaScena({ tela: canvas, cartelli, id: ID, scegli, forno,
 
   // stelle su tre distanze: la profondita' nasce dalla parallasse
   const r = caso(9);
-  const cieli = [[leggero ? 260 : 620, 150, .5], [leggero ? 130 : 300, 90, .5], [leggero ? 45 : 90, 55, .5]].map(([n, d, s]) => {
+  const cieli = [[leggero ? 120 : 260, 150, .5], [leggero ? 60 : 120, 90, .5], [leggero ? 18 : 36, 55, .5]].map(([n, d, s]) => {
     const p = [];
     for (let i = 0; i < n; i++) { const z = r() * 2 - 1, a = r() * TAU, q = Math.sqrt(1 - z * z), k = d * (.8 + r() * .4); p.push(q * Math.cos(a) * k, z * k, q * Math.sin(a) * k); }
     const m = new T.Points(new T.BufferGeometry().setAttribute('position', new T.Float32BufferAttribute(p, 3)),
@@ -276,7 +276,7 @@ export async function creaScena({ tela: canvas, cartelli, id: ID, scegli, forno,
   sistema.add(sole.m);
   mondo.add(nome.m);
 
-  const linea = new T.LineBasicMaterial({ color: C.ghiaccio, transparent: true, opacity: .34 });
+  const linea = new T.LineBasicMaterial({ color: C.ghiaccio, transparent: true, opacity: .24 });
   const piatto = new T.Group();
   piatto.rotation.z = .1;
   sistema.add(piatto);
@@ -298,15 +298,10 @@ export async function creaScena({ tela: canvas, cartelli, id: ID, scegli, forno,
     cartelli.append(e);
     pianeti[id] = { ...p, corpo: g, giro, luna, dist, R, periodo, fase, e, s: 1, pos: new T.Vector3() };
   }
-  // binario graduato esterno
-  const D = 9.3, tacche = [];
-  for (let i = 0; i < 72; i++) { const a = i / 72 * TAU, c = Math.cos(a), s = Math.sin(a); tacche.push(c * D, 0, s * D, c * D * 1.04, 0, s * D * 1.04); }
-  piatto.add(new T.LineLoop(cerchio(D * 1.04), linea), new T.LineSegments(new T.BufferGeometry().setAttribute('position', new T.Float32BufferAttribute(tacche, 3)), linea));
-
   // agenti attorno al nucleo
-  const agenti = [[3.7, .9, .3, 26, 0], [4.05, -1.05, -.4, 34, 2.4], [3.85, 1.5, .5, 30, 4.4]].map(([d, x, z, periodo, fase]) => {
+  const agenti = [[3.7, .9, .3, 26, 0], [4.05, -1.05, -.4, 34, 2.4]].map(([d, x, z, periodo, fase]) => {
     const asse = new T.Group(), perno = new T.Group(), s = creaSatellite(.13, C.brace);
-    asse.rotation.set(x, 0, z); s.position.x = d; perno.add(s); asse.add(perno, new T.LineLoop(cerchio(d, 120), new T.LineBasicMaterial({ color: C.ghiaccio, transparent: true, opacity: .16 })));
+    asse.rotation.set(x, 0, z); s.position.x = d; perno.add(s); asse.add(perno);
     sistema.add(asse);
     return { perno, s, periodo, fase };
   });

@@ -2,7 +2,7 @@
 (function () {
   var r = document.documentElement, q = new URLSearchParams(location.search), l;
   try { l = q.get('lang') || localStorage.getItem('lingua'); } catch (e) { l = q.get('lang'); }
-  if (l === 'en') r.lang = 'en';
+  if (l === 'it') r.lang = 'it';
   try {
     var c = document.createElement('canvas'), g = c.getContext('webgl2');
     if (g) {
