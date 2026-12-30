@@ -13,6 +13,10 @@
   <a href="https://akii575.github.io/akii575/"><img src="https://raw.githubusercontent.com/akii575/akii575/main/assets/enter-orbit.svg" width="280" alt="Enter orbit: open the interactive 3D site"></a>
 </p>
 
+<p align="center">
+  <a href="mailto:mattia.apicella9@gmail.com"><b>Email me</b></a> &nbsp;·&nbsp; <a href="https://www.linkedin.com/in/mattia-apicella-7b01a7332"><b>LinkedIn</b></a>
+</p>
+
 ## Projects
 
 <p>
