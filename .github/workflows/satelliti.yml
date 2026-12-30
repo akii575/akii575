@@ -1,0 +1,28 @@
+name: Lancia un satellite
+
+on:
+  issues:
+    types: [opened]
+
+permissions:
+  contents: write
+  issues: write
+
+# Una alla volta. Se GitHub scarta un'esecuzione in attesa, la successiva recupera tutte le richieste aperte.
+concurrency:
+  group: satelliti
+  cancel-in-progress: false
+
+jobs:
+  lancio:
+    # confronto fatto da GitHub, il titolo non arriva mai a una shell
+    if: github.event.issue.title == 'Lancia il mio satellite'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
+        with:
+          ref: ${{ github.event.repository.default_branch }}
+      - run: python3 .github/satelliti/satelliti.py
+        env:
+          GH_TOKEN: ${{ github.token }}

@@ -22,7 +22,7 @@ Le sfumature mescolano solo questi cinque colori o la loro opacità.
 
 ## Movimento
 - Oscillazioni e orbite: `cubic-bezier(.364, 0, .636, 1)`. Rotazioni e scorrimenti: `linear`.
-- Pianeti 44, 62, 84, 110 s. Agenti 26-46 s. Dettagli 4-20 s. Stelle 180-420 s.
+- Pianeti 44, 62, 84, 110 s. Volo verso un pianeta 2,1 s. Agenti 26-46 s. Dettagli 4-20 s. Stelle 180-420 s.
 - Solo `transform`, `opacity` e `stroke-dashoffset`. Con `prefers-reduced-motion` tutto resta in posa.
 
 ## Corpi
@@ -34,5 +34,7 @@ Le sfumature mescolano solo questi cinque colori o la loro opacità.
 | Negozio bambini | gomitolo di lana con filo libero | rotola, il filo ondeggia |
 | Pizzeria | pianeta di crosta tagliato, con gli strati a vista | la fetta si stacca e rientra |
 | Agenti AI | satelliti con due pannelli | orbite strette e veloci |
+
+Nel sito le stesse forme sono in 3D (`docs/scena.js`) e la luce viene dal nucleo.
 
 Stato: orbita chiusa = concluso, orbita aperta che gira = in corso.

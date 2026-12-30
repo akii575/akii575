@@ -338,7 +338,7 @@ def sun(d, cx, cy, R):
             f'<g clip-path="{clip}" transform="rotate(-8)"><g class="a sunmap" fill="{BRACE}" opacity=".42">{gran}</g></g></g>')
 
 
-def hero(theme, phone=False):
+def hero(theme, phone=False, site=False):
     W, H = (360, 480) if phone else (880, 510)
     d = Doc(W, H, theme, "Mattia Apicella. Costruisco prodotti web coordinando agenti AI.",
             "Il nome attraversa un sole. Attorno orbitano quattro pianeti, i progetti, e tre satelliti, gli agenti AI. Disponibile per collaborazioni e lavori.")
@@ -381,6 +381,9 @@ def hero(theme, phone=False):
         c = d.clip(f'<circle cx="{cx}" cy="{cy}" r="{R}"/>')
         d.add(f'<path clip-path="{c}" d="{name}" fill="{NOTTE}"/>')
     d.add(*front)
+    if site:  # nel sito la frase e' testo HTML
+        d.h = 340 if phone else 410
+        return d.save(f'hero-{"phone-" if phone else ""}{theme}.svg')
     if phone:
         for i, l in enumerate(["Costruisco prodotti web", "coordinando agenti AI."]):
             d.add(f'<text x="24" y="{372+i*27}" font-size="21.5" font-weight="650" fill="{t["fg"]}">{l}</text>')
@@ -396,6 +399,15 @@ CARDS = {
     "orbit": dict(name="Orbit", make=p_orbit, done=False,
                   problem=["Vita, progetti e agenti stanno", "in app diverse. Orbit li riunisce", "in un unico spazio 3D personale."],
                   tech=["Next.js, Supabase, Vercel,", "widget Scriptable per iPhone"]),
+    "monitor": dict(name="Agent Monitor", make=p_monitor, done=True, size=(70, 54),
+                    problem=["Più agenti al lavoro insieme:", "chi procede, chi aspetta? Qui lo", "stato si legge a colpo d\u2019occhio."],
+                    tech=["Stile terminale, su web,", "iPhone e Windows"]),
+    "negozio": dict(name="Negozio bambini", make=p_shop, done=False, size=(66, 45),
+                    problem=["Abbigliamento per bambini online,", "per un cliente: dalla scelta sul", "telefono al pagamento."],
+                    tech=["Shopify"]),
+    "pizzeria": dict(name="Gestionale Pizzeria", make=p_pizza, done=True, size=(58, 41),
+                     problem=["Ordini, consegne e magazzino", "in un solo posto, con la stampa", "automatica in cucina."],
+                     tech=[]),
 }
 
 
@@ -415,7 +427,7 @@ def card(key, theme, phone=False):
     c = CARDS[key]
     W, H = (360, 500) if phone else (880, 340)
     d = Doc(W, H, theme, f'{c["name"]}, {"concluso" if c["done"] else "in corso"}',
-            " ".join(c["problem"]) + " Tecnologie: " + " ".join(c["tech"]) + ".")
+            " ".join(c["problem"]) + (" " + " ".join(c["tech"]) + "." if c["tech"] else ""))
     t = d.th
     cx, cy, R = (212, 128, 92) if phone else (650, 168, 124)
     space(d, -40 if not phone else 20, -60, seed=21, count=36 if phone else 70, quiet=(16, 236, 330, 250) if phone else (30, 24, 380, 300))
@@ -431,6 +443,7 @@ def card(key, theme, phone=False):
     x = 24 if phone else 40
     y = 306 if phone else 104
     size, fs, lh = (62, 17.5, 25) if phone else (84, 20, 29)
+    size = c.get("size", (84, 62))[phone]
     p, _ = title(c["name"], size, x - 2, y)
     d.add(f'<path d="{p}" fill="{t["fg"]}"/>')
     for i, l in enumerate(c["problem"]):
@@ -445,10 +458,131 @@ def card(key, theme, phone=False):
     d.save(f'card-{key}-{"phone-" if phone else ""}{theme}.svg')
 
 
+# ---------- pulsante ----------
+def button():
+    d = Doc(420, 88, "dark", "Entra in orbita", "Pulsante: apre il sito 3D interattivo.")
+    d.add(f'<rect x="2" y="2" width="416" height="84" rx="42" fill="{SOLE}" stroke="{NOTTE}" stroke-width="3"/>')
+    p, _ = title("Entra in orbita", 40, 112, 58)
+    bk, fr = orbiter(d, 62, 44, 25, 10, -24, 6, 40, f'<circle r="5.5" fill="{CARTA}" stroke="{NOTTE}" stroke-width="2"/>', k=.25)
+    ring = f'<ellipse transform="translate(62 44) rotate(-24)" rx="25" ry="10" fill="none" stroke="{NOTTE}" stroke-width="1.5" opacity=".55"/>'
+    d.add(ring, bk, f'<circle cx="62" cy="44" r="13" fill="{BRACE}"/>', fr, f'<path d="{p}" fill="{NOTTE}"/>')
+    d.add(f'<path class="a go" d="M354 44h24M368 33l11 11-11 11" fill="none" stroke="{NOTTE}" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>')
+    d.css.append(f".go{{animation:go 1.6s {SINE} infinite alternate}}@keyframes go{{from{{transform:translateX(-5px)}}to{{transform:translateX(5px)}}}}")
+    d.save("entra-in-orbita.svg")
+
+
+# ---------- come lavoro ----------
+STEPS = [("Idea", "Definisco problema", "e obiettivo"), ("Agenti", "Claude Code e", "Copilot costruiscono"),
+         ("Revisione", "Controllo il lavoro", "e lo correggo"), ("Pubblicazione", "Il prodotto", "va online")]
+
+
+def flow(theme, phone=False):
+    W, H = (360, 640) if phone else (880, 330)
+    d = Doc(W, H, theme, "Come lavoro: idea, agenti, revisione, pubblicazione",
+            "Un'idea parte da me, gli agenti AI la costruiscono, io la controllo e poi va online. Lo stesso pianeta prende forma a ogni passo.")
+    t = d.th
+    space(d, W if not phone else 180, -40 if not phone else H + 40, seed=5, count=40, quiet=(150, 20, 200, 600) if phone else (30, 215, 820, 100))
+    R = 40 if phone else 46
+    pts = [(84, 86 + i * 156) for i in range(4)] if phone else [(118 + i * 215, 118) for i in range(4)]
+    D = 16
+    # rotta e impulso che la percorre
+    (x0, y0), (x1, y1) = pts[0], pts[3]
+    d.add(f'<path d="M{x0} {y0}L{x1} {y1}" stroke="{t["line"]}" stroke-width="1.5" stroke-dasharray="2 7" stroke-linecap="round" opacity=".7"/>')
+    step = 156 if phone else 215
+    ax = "Y" if phone else "X"
+    kf = "".join(f"{a}%,{b}%{{transform:translate{ax}({v*step}px)}}" for a, b, v in [(0, 10, 0), (24, 36, 1), (50, 62, 2), (76, 90, 3)])
+    d.css.append(f".imp{{animation:imp {D}s {SINE} infinite}}@keyframes imp{{{kf}100%{{transform:translate{ax}({3*step}px)}}}}"
+                 f".impf{{animation:impf {D}s linear infinite}}@keyframes impf{{0%{{opacity:0}}4%,90%{{opacity:1}}96%,100%{{opacity:0}}}}"
+                 f".lit{{animation:lit {D}s linear infinite}}@keyframes lit{{0%{{opacity:.0}}3%,12%{{opacity:1}}24%,100%{{opacity:0}}}}")
+    halo = d.radial([(0, SOLE, .7), (.5, SOLE, .28), (1, SOLE, 0)])
+    for i, (x, y) in enumerate(pts):
+        d.add(f'<circle class="lit" style="animation-delay:{n(-D + D*.26*i)}s" cx="{x}" cy="{y}" r="{R*1.75}" fill="{halo}" opacity="{int(i==0)}"/>')
+    d.add(f'<g class="impf"><g class="imp"><circle cx="{x0}" cy="{y0}" r="{R+9}" fill="none" stroke="{SOLE if theme=="dark" else BRACE}" stroke-width="3"/></g></g>')
+
+    clip = d.clip(f'<circle r="{R}"/>')
+    lit = d.radial([(0, SOLE, 1), (.55, BRACE, 1), (1, BRACE, 1)], .34, .3, .85)
+    bg = t["bg"]
+    # 1 idea: solo il contorno, con la scintilla al centro
+    d.add(f'<g transform="translate({pts[0][0]} {pts[0][1]})"><circle r="{R}" fill="{bg}"/><circle class="a spin" style="--t:40s" r="{R}" fill="none" stroke="{t["fg"]}" stroke-width="2" stroke-dasharray="5 6.5"/>'
+          f'<circle class="a pulse" r="{n(R*.24)}" fill="{BRACE}"/></g>')
+    # 2 agenti: meta' costruita, satelliti attorno
+    x, y = pts[1]
+    build = f'<g transform="translate({x} {y})"><circle r="{R}" fill="{bg}"/><circle r="{R}" fill="none" stroke="{t["fg"]}" stroke-width="2" stroke-dasharray="5 6.5"/><g clip-path="{clip}">'
+    for j in range(5):
+        h = 2 * R / 8
+        yy = R - (j + 1) * h
+        build += f'<rect class="lay" style="animation-delay:{n(-.9*j)}s" x="{-R}" y="{n(yy+1)}" width="{2*R}" height="{n(h-2)}" fill="{[BRACE, SOLE][j%2]}"/>'
+    build += "</g></g>"
+    d.css.append(f".lay{{animation:lay 4.5s {SINE} infinite alternate}}@keyframes lay{{from{{opacity:1}}to{{opacity:.45}}}}.pulse{{animation:pulse 4s {SINE} infinite alternate}}@keyframes pulse{{to{{transform:scale(1.25)}}}}")
+    bks, frs = [], []
+    for T, s0, tl in [(12, 20, -20), (15, 150, 32), (18, 275, -62)]:
+        bk, fr = orbiter(d, x, y, R * 1.45, R * .5, tl, T, s0, satellite(d, 9), k=.25)
+        bks.append(bk); frs.append(fr)
+    d.add(*bks, build, *frs)
+    # 3 revisione: anello di controllo che scorre, segno di spunta
+    x, y = pts[2]
+    d.add(f'<g transform="translate({x} {y})"><circle r="{R}" fill="{lit}"/><g clip-path="{clip}"><circle r="{R}" fill="{NOTTE}" opacity=".45"/><g class="a scan"><rect x="{-R}" y="-26" width="{2*R}" height="26" fill="{CARTA}" opacity=".28"/><path d="M{-R} 0H{R}" stroke="{CARTA}" stroke-width="3"/></g></g>'
+          f'<path d="M-15 1l10 11 20 -23" fill="none" stroke="{CARTA}" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>'
+          + "".join(f'<path transform="rotate({a})" d="M{R+4} {-R-4+14}V{-R-4}H{R+4-14}" fill="none" stroke="{t["fg"]}" stroke-width="2"/>' for a in (0, 90, 180, 270)) + "</g>")
+    d.css.append(f".scan{{animation:scan 4s {SINE} infinite alternate}}@keyframes scan{{from{{transform:translateY({-R*.9:.0f}px)}}to{{transform:translateY({R*1.2:.0f}px)}}}}")
+    # 4 online: pianeta finito, illuminato, con la sua orbita
+    x, y = pts[3]
+    a, b = R * 1.5, R * .42
+    moon = f'<circle r="6" fill="{CARTA}" stroke="{NOTTE}" stroke-width="1.5"/>'
+    bk, fr = orbiter(d, x, y, a, b, -18, 10, 50, moon, k=.25)
+    d.add(orbit_line(d, x, y, a, b, -18, "back", 1.5, .8), bk, f'<g transform="translate({x} {y})"><circle r="{R}" fill="{lit}"/>{shade_for(d, R, dark=.6)}</g>', orbit_line(d, x, y, a, b, -18, "front", 1.5, .66), fr)
+    for i, ((x, y), (h, l1, l2)) in enumerate(zip(pts, STEPS)):
+        if phone:
+            p, _ = title(h, 31, 166, y - 8)
+            d.add(f'<path d="{p}" fill="{t["fg"]}"/><text x="166" y="{y+16}" font-size="15.5" fill="{t["fg"]}">{l1}</text><text x="166" y="{y+36}" font-size="15.5" fill="{t["fg"]}">{l2}</text>')
+        else:
+            p, _ = title(h, 34, x, 246, "middle")
+            d.add(f'<path d="{p}" fill="{t["fg"]}"/><text x="{x}" y="273" font-size="16" text-anchor="middle" fill="{t["fg"]}">{l1}</text><text x="{x}" y="294" font-size="16" text-anchor="middle" fill="{t["fg"]}">{l2}</text>')
+    d.save(f'come-lavoro-{"phone-" if phone else ""}{theme}.svg')
+
+
+# ---------- satelliti dei visitatori: qui solo il modello, li aggiunge .github/satelliti/satelliti.py ----------
+def visitors(theme, phone=False):
+    W, H = (360, 520) if phone else (880, 460)
+    d = Doc(W, H, theme, "Lancia il tuo satellite", "@@DESC@@")
+    t = d.th
+    cx, cy = (180, 306) if phone else (440, 258)
+    space(d, cx, cy, seed=9, count=40 if phone else 70, quiet=(14, 14, 330, 96) if phone else (30, 20, 400, 90))
+    rings = [(50, 50), (96, 98), (142, 148)] if phone else [(150, 52), (265, 98), (380, 146)]
+    d.add(*[orbit_line(d, cx, cy, a, b, 0, "back", ticks=i == 2) for i, (a, b) in enumerate(rings)], "@@DIETRO@@")
+    R = 26 if phone else 36
+    d.add(sun(d, cx, cy, R))
+    d.add(*[orbit_line(d, cx, cy, a, b, 0, "front", ticks=i == 2) for i, (a, b) in enumerate(rings)], "@@DAVANTI@@")
+    p, _ = title("Lancia il tuo satellite", 37 if phone else 46, 24 if phone else 40, 56 if phone else 64)
+    d.add(f'<path d="{p}" fill="{t["fg"]}"/><text x="{24 if phone else 40}" y="{82 if phone else 94}" font-size="{16 if phone else 18}" fill="{t["fg"]}">@@CONTA@@</text>')
+    global OUT
+    keep, OUT = OUT, ROOT / ".github/satelliti"
+    d.save(f'modello-{"phone-" if phone else ""}{theme}.svg')
+    OUT = keep
+
+
+# ---------- immagini per la versione statica del sito ----------
+def site():
+    global OUT
+    keep, OUT = OUT, ROOT / "docs/img"
+    OUT.mkdir(parents=True, exist_ok=True)
+    hero("dark", False, site=True)
+    hero("dark", True, site=True)
+    for key, c in CARDS.items():
+        d = Doc(320, 280, "dark", c["name"], "Pianeta del progetto " + c["name"])
+        d.add(f'<g transform="translate(150 140)">{c["make"](d, 104, True)}</g>')
+        d.save(f"pianeta-{key}.svg")
+    OUT = keep
+
+
 if __name__ == "__main__":
     OUT.mkdir(exist_ok=True)
+    button()
     for th in THEMES:
         for ph in (False, True):
             hero(th, ph)
+            flow(th, ph)
+            visitors(th, ph)
             for key in CARDS:
                 card(key, th, ph)
+    site()

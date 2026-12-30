@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 340" width="880" height="340" role="img" aria-labelledby="t d">
 <title id="t">Orbit, in corso</title>
-<desc id="d">Vita, progetti e agenti stanno in app diverse. Orbit li riunisce in un unico spazio 3D personale. Tecnologie: Next.js, Supabase, Vercel, widget Scriptable per iPhone.</desc>
+<desc id="d">Vita, progetti e agenti stanno in app diverse. Orbit li riunisce in un unico spazio 3D personale. Next.js, Supabase, Vercel, widget Scriptable per iPhone.</desc>
 <style>
 text{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif}
 .o *,.a{transform-box:view-box}
