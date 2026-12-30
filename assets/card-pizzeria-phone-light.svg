@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 396" width="360" height="396" role="img" aria-labelledby="t d">
 <title id="t">Pizzeria App, done</title>
-<desc id="d">Orders, deliveries and stock, with automatic kitchen printing.</desc>
+<desc id="d">Orders, deliveries and stock, with automatic kitchen printing. Node.js, Firebase, Vercel.</desc>
 <style>
 text{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif}
 .o *,.a{transform-box:view-box}
@@ -27,5 +27,6 @@ text{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'Helvetica N
 <text x="24" y="300" font-size="18" fill="#0A1F26">Orders, deliveries and stock,</text>
 <text x="24" y="325" font-size="18" fill="#0A1F26">with automatic kitchen printing.</text>
 <g transform="translate(35 364)"><circle r="9" fill="none" stroke="#0A1F26" stroke-width="1.5" opacity=".3"/><circle r="9" fill="none" stroke="#0A1F26" stroke-width="3"/><circle r="3" fill="#F4B740"/><text x="20" y="6" font-size="17" font-weight="650" fill="#0A1F26">Done</text></g>
+<text x="336" y="370" font-size="13.5" text-anchor='end' fill="#0A1F26" fill-opacity="0.82">Node.js, Firebase, Vercel</text>
 </g>
 </svg>

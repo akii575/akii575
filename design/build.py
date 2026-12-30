@@ -398,14 +398,14 @@ CARDS = {
                   problem=["Life, projects and agents", "in one personal 3D space."],
                   tech="Next.js, Supabase, Vercel"),
     "monitor": dict(name="Agent Monitor", make=p_monitor, done=True,
-                    problem=["See what every coding", "agent is doing, at a glance."],
-                    tech="Web, iPhone, Windows"),
+                    problem=["See what every coding agent is", "doing, on web, iPhone, Windows."],
+                    tech="JavaScript, Python, Vercel"),
     "store": dict(name="Kids Store", make=p_shop, done=False,
                   problem=["Children\u2019s clothing online,", "built for a client."],
                   tech="Shopify"),
     "pizzeria": dict(name="Pizzeria App", make=p_pizza, done=True,
                      problem=["Orders, deliveries and stock,", "with automatic kitchen printing."],
-                     tech=""),
+                     tech="Node.js, Firebase, Vercel"),
 }
 
 
