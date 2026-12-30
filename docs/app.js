@@ -13,7 +13,7 @@ function lingua(l, salva) {
   radice.lang = l;
   const t = TESTI[l];
   document.title = t.titolo;
-  $('#scena').setAttribute('aria-label', t.scena);
+  $('#scena')?.setAttribute('aria-label', t.scena);
   $('.lingua').setAttribute('aria-label', t.lingua);
   $('nav').setAttribute('aria-label', t.nav);
   $$('[data-lingua]').forEach(b => b.setAttribute('aria-pressed', b.dataset.lingua === l));
@@ -60,6 +60,7 @@ function sposta(d) {
 function forno() { avviso(scena.pizza() ? 'pizza' : 'sole'); }
 
 function statica() {
+  scena?.ferma();
   scena = null;
   radice.classList.remove('tre-d', 'dentro', 'pronto');
   if (location.hash) $(location.hash)?.scrollIntoView();

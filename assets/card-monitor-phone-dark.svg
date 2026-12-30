@@ -27,6 +27,6 @@ text{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'Helvetica N
 <text x="24" y="300" font-size="18" fill="#EEF1E8">See what every coding</text>
 <text x="24" y="325" font-size="18" fill="#EEF1E8">agent is doing, at a glance.</text>
 <g transform="translate(35 364)"><circle r="9" fill="none" stroke="#EEF1E8" stroke-width="1.5" opacity=".3"/><circle r="9" fill="none" stroke="#F4B740" stroke-width="3"/><circle r="3" fill="#F4B740"/><text x="20" y="6" font-size="17" font-weight="650" fill="#EEF1E8">Done</text></g>
-<text x="336" y="370" font-size="14.5" text-anchor='end' fill="#EEF1E8" fill-opacity="0.8">Web, iPhone, Windows</text>
+<text x="336" y="370" font-size="13.5" text-anchor='end' fill="#EEF1E8" fill-opacity="0.8">Web, iPhone, Windows</text>
 </g>
 </svg>

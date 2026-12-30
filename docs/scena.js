@@ -281,7 +281,7 @@ export async function creaScena({ tela: canvas, cartelli, id: ID, scegli, forno,
   piatto.rotation.z = .1;
   sistema.add(piatto);
   const fatti = {
-    pizzeria: [4.9, .74, pianetaPizzeria, 44, 1.2], negozio: [6.35, .92, pianetaNegozio, 62, 2.2], monitor: [7.8, .86, pianetaMonitor, 84, 5.3], orbit: [9.3, .95, pianetaOrbit, 110, 4.15],
+    pizzeria: [4.9, .74, pianetaPizzeria, 44, 1.2], store: [6.35, .92, pianetaNegozio, 62, 2.2], monitor: [7.8, .86, pianetaMonitor, 84, 5.3], orbit: [9.3, .95, pianetaOrbit, 110, 4.15],
   };
   const pianeti = {}, bersagli = [];
   for (const [id, [dist, R, crea, periodo, fase]] of Object.entries(fatti)) {
@@ -470,12 +470,13 @@ export async function creaScena({ tela: canvas, cartelli, id: ID, scegli, forno,
 
   misura();
   render.setAnimationLoop(passo);
-  document.addEventListener('visibilitychange', () => render.setAnimationLoop(document.hidden ? null : passo));
+  document.addEventListener('visibilitychange', () => render.setAnimationLoop(document.hidden || !canvas.isConnected ? null : passo));
 
   return {
     vai(id) { dove = id; sopra = null; canvas.classList.remove('sopra'); bersaglioSposto(); parti(id); },
     indica(id) { sopra = id; },
     zoom(k) { if (viaggio) return; v1.copy(cam.position).sub(ctrl.target); v1.setLength(Math.min(ctrl.maxDistance, Math.max(ctrl.minDistance, v1.length() * k))); cam.position.copy(ctrl.target).add(v1); },
+    ferma() { render.setAnimationLoop(null); canvas.remove(); },
     pizza() { voglia = voglia ? 0 : 1; return !!voglia; },
     etichette(n) { ID.forEach((id, i) => { pianeti[id].e.textContent = n[i]; }); misura(); },
   };

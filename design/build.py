@@ -439,7 +439,7 @@ def card(key, theme, phone=False):
     ys = 364 if phone else 216
     d.add(status(d, x, ys, c["done"]))
     if c["tech"]:
-        d.add(f'<text x="{W-24 if phone else 190}" y="{ys+6}" font-size="{14.5 if phone else 16}"{" text-anchor=\'end\'" if phone else ""} fill="{t["fg"]}" fill-opacity="{t["soft"]}">{escape(c["tech"])}</text>')
+        d.add(f'<text x="{W-24 if phone else 190}" y="{ys+6}" font-size="{13.5 if phone else 16}"{" text-anchor=\'end\'" if phone else ""} fill="{t["fg"]}" fill-opacity="{t["soft"]}">{escape(c["tech"])}</text>')
     d.save(f'card-{key}-{"phone-" if phone else ""}{theme}.svg')
 
 
